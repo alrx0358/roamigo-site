@@ -763,7 +763,7 @@ function fmtFrom(m){return hs('from')+M(m)}
 function goCountry(cc){
   if(!PLANS)return;var p=PLANS.filter(function(x){return x.countryCode===cc})[0];if(!p)return;
   ptype=p.region==='Multi-pays'?(cc==='WORLD'?'intl':'regional'):'local';pickedCC=cc;pickedReg=p.region;showAll=false;renderPlans();
-  var el=document.getElementById('plans');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  var el=document.getElementById('pbody')||document.getElementById('plans');if(el){var hd=document.querySelector('header'),y=el.getBoundingClientRect().top+window.pageYOffset-((hd?hd.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
   try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'select_destination',destination:cc,source:'home_search'})}catch(e){}
 }
 function hsMatches(q){
