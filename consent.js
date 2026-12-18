@@ -1,4 +1,4 @@
-/* Roamigo : bandeau de consentement + balises Google (GTM) et Statcounter. Elles ne se chargent qu'après « Accepter ». */
+/* Roamigo : balises Google (GTM), Statcounter et Meta, chargées dès la visite (plus de bandeau automatique). Le lien « Gérer les cookies » du pied de page permet encore de refuser. */
 (function () {
   /* Dans la fenêtre de paiement (iframe) : pas de balises en double ; l'achat confirmé est transmis à la page parente. */
   if (window.top !== window.self) {
@@ -97,8 +97,8 @@
   window.roamigoConsent = { open: show };
   function start() {
     var c = get();
-    if (c === 'granted') { loadGtm(); loadMeta(); }
-    else if (c !== 'denied') { show(); if (isUS() && navigator.globalPrivacyControl !== true) loadMeta(); }
+    /* Plus de bandeau automatique : les balises se chargent pour tous, sauf si le visiteur a déjà refusé (via « Gérer les cookies » en bas de page). */
+    if (c !== 'denied') { loadGtm(); loadMeta(); }
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
