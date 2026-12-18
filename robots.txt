@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /order.html
+Disallow: /support.html
+Disallow: /paypal-return.html
+Disallow: /app/
+
+Sitemap: https://roamigo.travel/sitemap.xml

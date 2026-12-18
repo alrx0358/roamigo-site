@@ -1,0 +1,14 @@
+# Langue automatique selon le pays du visiteur (page d'accueil uniquement).
+# Regles lues de haut en bas : la premiere qui correspond gagne. Aucun pays / pays inconnu = anglais (page /).
+# 1) Pas de redirection pour la fenetre de paiement integree ni les liens d'achat directs
+/  embed=:e  /index.html  200!
+/  plan=:p   /index.html  200!
+# 2) Si le visiteur a choisi lui-meme une langue (cookie pose par les boutons de langue), on la respecte
+/  /index.html  200!  Cookie=rl_en
+/  /fr/  302!  Cookie=rl_fr
+/  /es/  302!  Cookie=rl_es
+/  /ar/  302!  Cookie=rl_ar
+# 3) Sinon : langue du pays
+/  /fr/  302!  Country=fr,mc,lu,sn,ci,cm,cd,cg,ga,ml,bf,ne,tg,bj,gn,mg,ht,gp,mq,re,gf,nc,pf
+/  /es/  302!  Country=es,mx,ar,co,cl,pe,ve,ec,gt,cu,bo,do,hn,py,sv,ni,cr,pa,uy,pr,gq
+/  /ar/  302!  Country=sa,ae,qa,kw,bh,om,ye,iq,sy,jo,lb,ps,eg,ly,sd,tn,dz,ma,mr

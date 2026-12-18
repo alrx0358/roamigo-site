@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roamigo – PayPal</title>
+<style>body{font-family:system-ui,sans-serif;background:#f4f6fb;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.c{background:#fff;border-radius:16px;padding:32px;max-width:420px;text-align:center;box-shadow:0 4px 20px #0001}h1{font-size:22px;margin:0 0 12px;color:#0f1b3d}p{color:#5b6478;line-height:1.5}</style></head>
+<body><div class="c"><h1 id="t"></h1><p id="p"></p></div>
+<script>
+var ok=new URLSearchParams(location.search).get('ok')==='1';
+var fr=(navigator.language||'').toLowerCase().indexOf('fr')===0;
+var T={true:{fr:['Paiement approuvé ✅','Retournez dans l’application Roamigo : votre eSIM apparaît automatiquement.'],en:['Payment approved ✅','Go back to the Roamigo app: your eSIM will appear automatically.']},
+false:{fr:['Paiement annulé','Aucun montant n’a été débité. Retournez dans l’application Roamigo pour réessayer.'],en:['Payment cancelled','You have not been charged. Go back to the Roamigo app to try again.']}};
+var x=T[ok][fr?'fr':'en'];document.getElementById('t').textContent=x[0];document.getElementById('p').textContent=x[1];
+</script></body></html>

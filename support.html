@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket – Roamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A3F;--navy2:#071230;--blue:#0066FF;--cyan:#00D4C8;--mint:#16D18B;--coral:#FF3D71;--sand:#F2F8FF;--ink:#111B33;--muted:#5d6985;--line:#dfe7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.05;margin:0;letter-spacing:-.025em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+header{background:var(--navy2);color:#fff}
+.bar{max-width:760px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;color:#fff;text-decoration:none}
+.logo i{display:block;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:.8rem;padding:6px 11px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 70px}
+.box{background:#fff;border-radius:28px;padding:30px 26px;box-shadow:0 18px 50px rgba(10,26,63,.08)}
+h1{font-size:clamp(2rem,6vw,2.6rem);font-weight:800}
+.sub{color:var(--muted);margin:10px 0 24px}
+label{display:block;font-weight:700;font-size:.92rem;margin:16px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{margin-top:22px;width:100%;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:99px;font-weight:700;font-size:1rem;border:0;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--blue),#3b8bff)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:#c4163f;font-weight:600;margin-top:14px;min-height:1.2em}
+.done{text-align:center;padding:20px 0}
+.done .tick{width:54px;height:54px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 14px}
+.done .tick svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ref{display:inline-block;background:var(--sand);border-radius:10px;padding:4px 12px;font-weight:700;margin:4px 0 12px}
+.back{display:inline-block;margin-top:18px;font-weight:700}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .logo{font-family:'Cairo','DM Sans',system-ui,sans-serif}
+html[dir=rtl] .logo{direction:ltr}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.3}
+html[dir=rtl] .usd{font-size:.8rem;color:var(--muted,#5d6985);margin-top:2px;direction:ltr;text-align:right}
+html[dir=rtl] .pcard .pr{direction:rtl}
+@media(max-width:480px){html[dir=rtl] .bar{gap:6px}html[dir=rtl] .btn-sm{padding:7px 10px;font-size:.8rem}html[dir=rtl] #hs{display:none}}
+html[dir=rtl]{overflow-x:hidden}
+html[dir=rtl] .rmg-was{margin:0 8px}
+html[dir=rtl] body{overflow-x:clip}
+html[dir=rtl] dialog .x,html[dir=rtl] .x{right:auto;left:14px}
+html[dir=rtl] dialog h2{padding-inline-end:0;padding-inline-start:40px}
+
+html[dir=rtl] .lang,html[dir=rtl] .back{direction:ltr}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="/"><i></i>Roamigo</a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button><button data-l="ar" aria-pressed="false">AR</button></div>
+</div></header>
+<main>
+<div class="box">
+  <div id="gate" hidden>
+    <h1 data-i="g_t">Log in to open a ticket</h1>
+    <p class="sub" data-i="g_p">Tickets are for customers who have purchased an eSIM. Log in to your account to continue.</p>
+    <a class="btn" style="text-decoration:none" href="/?login=1" data-i="g_b">Log in</a>
+  </div>
+  <div id="noesim" hidden>
+    <h1 data-i="n_t">Tickets are for eSIM customers</h1>
+    <p class="sub" data-i="n_p">You can open a ticket once you have purchased an eSIM. After your purchase, come back from the “My eSIM” page.</p>
+    <a class="back" href="/" data-i="back">Back to Roamigo</a>
+  </div>
+  <div id="load" class="sub" data-i="loading">Loading…</div>
+  <form id="f" novalidate hidden>
+    <h1 data-i="h1">Open a ticket</h1>
+    <p class="sub" data-i="sub">Tell us about a problem with your eSIM or share an idea. We read every message and reply by e-mail.</p>
+    <label for="esim" data-i="esim">Which eSIM is it about?</label>
+    <select id="esim"></select>
+    <label for="cat" data-i="cat">What is it about?</label>
+    <select id="cat">
+      <option value="esim_install" data-i="c1">Installing my eSIM</option>
+      <option value="payment" data-i="c2">Payment</option>
+      <option value="order" data-i="c3">My order</option>
+      <option value="account" data-i="c4">My account</option>
+      <option value="recommendation" data-i="c5">A recommendation or idea</option>
+      <option value="other" data-i="c6">Something else</option>
+    </select>
+    <label for="subject" data-i="subject">Subject</label>
+    <input id="subject" maxlength="120" required>
+    <label for="msg" data-i="msg">Your message</label>
+    <textarea id="msg" maxlength="4000" required></textarea>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go" type="submit" data-i="send">Send</button>
+  </form>
+  <div class="done" id="done" hidden>
+    <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 data-i="ok_t">Message sent</h2>
+    <div class="ref" id="ref"></div>
+    <p class="sub" data-i="ok_p">Thank you! We sent you a confirmation by e-mail and will reply as soon as possible. Check your spam folder if you don't see our answer.</p>
+    <a class="back" href="/" data-i="back">Back to Roamigo</a>
+  </div>
+</div>
+</main>
+<script>
+var API='https://esim-backend-wvcu.onrender.com';
+var T={fr:{g_t:"Connectez-vous pour ouvrir un ticket",g_p:"Les tickets sont réservés aux clients qui ont acheté une eSIM. Connectez-vous à votre compte pour continuer.",g_b:"Se connecter",n_t:"Les tickets sont réservés aux clients eSIM",n_p:"Vous pourrez ouvrir un ticket après l'achat d'une eSIM. Une fois achetée, revenez depuis la page « Mes eSIM ».",loading:"Chargement…",h1:"Ouvrir un ticket",sub:"Parlez-nous d'un problème avec votre eSIM ou partagez une idée. Nous lisons chaque message et répondons par e-mail.",esim:"Quelle eSIM est concernée ?",cat:"De quoi s'agit-il ?",c1:"Installation de mon eSIM",c2:"Paiement",c3:"Ma commande",c4:"Mon compte",c5:"Une suggestion ou une idée",c6:"Autre chose",subject:"Objet",msg:"Votre message",send:"Envoyer",ok_t:"Message envoyé",ok_p:"Merci ! Nous vous avons envoyé une confirmation par e-mail et vous répondrons dès que possible. Pensez à vérifier vos courriers indésirables.",back:"Retour à Roamigo",e_req:"Merci de remplir l'objet et un message d'au moins 10 caractères.",e_rate:"Trop de messages envoyés. Réessayez dans une heure.",e_net:"Impossible d'envoyer pour le moment. Réessayez dans quelques instants.",e_all:"Toutes mes eSIM (aucune en particulier)",d:"jours"}};
+T.ar={g_t:"سجّل الدخول لفتح تذكرة",g_p:"التذاكر مخصصة للعملاء الذين اشتروا eSIM. سجّل الدخول إلى حسابك للمتابعة.",g_b:"تسجيل الدخول",n_t:"التذاكر مخصصة لعملاء eSIM",n_p:"يمكنك فتح تذكرة بعد شراء eSIM. بعد الشراء، عد من صفحة «شرائح eSIM الخاصة بي».",loading:"جارٍ التحميل…",h1:"فتح تذكرة",sub:"أخبرنا عن مشكلة في شريحتك eSIM أو شاركنا فكرة. نقرأ كل رسالة ونرد عبر البريد الإلكتروني.",esim:"ما شريحة eSIM المعنية؟",cat:"ما موضوع التذكرة؟",c1:"تثبيت شريحة eSIM",c2:"الدفع",c3:"طلبي",c4:"حسابي",c5:"اقتراح أو فكرة",c6:"شيء آخر",subject:"الموضوع",msg:"رسالتك",send:"إرسال",ok_t:"تم إرسال الرسالة",ok_p:"شكرًا لك! أرسلنا لك تأكيدًا بالبريد الإلكتروني وسنرد في أقرب وقت ممكن. تحقق من مجلد الرسائل غير المرغوبة إن لم تجد ردنا.",back:"العودة إلى Roamigo",e_req:"أدخل موضوعًا ورسالة من 10 أحرف على الأقل.",e_rate:"أرسلت رسائل كثيرة. حاول مرة أخرى بعد ساعة.",e_net:"تعذّر الإرسال الآن. حاول مرة أخرى بعد قليل.",e_all:"كل شرائح eSIM الخاصة بي (بدون تحديد)",d:"أيام"};
+T.es={g_t:"Inicia sesión para abrir un ticket",g_p:"Los tickets son para clientes que han comprado una eSIM. Inicia sesión en tu cuenta para continuar.",g_b:"Iniciar sesión",n_t:"Los tickets son para clientes con eSIM",n_p:"Podrás abrir un ticket cuando hayas comprado una eSIM. Después de la compra, vuelve desde la página «Mis eSIM».",loading:"Cargando…",h1:"Abrir un ticket",sub:"Cuéntanos un problema con tu eSIM o comparte una idea. Leemos todos los mensajes y respondemos por correo electrónico.",esim:"¿De qué eSIM se trata?",cat:"¿De qué se trata?",c1:"Instalación de mi eSIM",c2:"Pago",c3:"Mi pedido",c4:"Mi cuenta",c5:"Una sugerencia o idea",c6:"Otra cosa",subject:"Asunto",msg:"Tu mensaje",send:"Enviar",ok_t:"Mensaje enviado",ok_p:"¡Gracias! Te hemos enviado una confirmación por correo y responderemos lo antes posible. Revisa tu carpeta de spam si no ves nuestra respuesta.",back:"Volver a Roamigo",e_req:"Indica un asunto y un mensaje de al menos 10 caracteres.",e_rate:"Has enviado demasiados mensajes. Inténtalo de nuevo dentro de una hora.",e_net:"No se puede enviar ahora mismo. Inténtalo de nuevo en unos instantes.",e_all:"Todas mis eSIM (ninguna en particular)",d:"días"};
+var EN={};document.querySelectorAll('[data-i]').forEach(function(e){EN[e.dataset.i]=e.textContent});
+EN.e_req="Please enter a subject and a message of at least 10 characters.";EN.e_rate="Too many messages sent. Please try again in an hour.";EN.e_net="Could not send right now. Please try again in a moment.";EN.e_all="No particular eSIM";EN.d="days";
+var lang='en',ESIMS=[];
+function $(s){return document.querySelector(s)}
+function tx(k){return (T[lang]&&T[lang][k])||EN[k]}
+function fillEsims(){var sel=$('#esim'),v=sel.value;sel.innerHTML='';
+  ESIMS.forEach(function(e){var o=document.createElement('option');o.value=e.id;o.textContent=e.plan.country+' · '+e.plan.dataGb+' GB · '+e.plan.validityDays+' '+tx('d');sel.appendChild(o)});
+  var n=document.createElement('option');n.value='';n.textContent=tx('e_all');sel.appendChild(n);if(v)sel.value=v}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(function(e){var v=tx(e.dataset.i);if(v)e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  if(ESIMS.length)fillEsims();
+  try{localStorage.setItem('roamigo_lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+var saved=null;try{saved=localStorage.getItem('roamigo_lang')}catch(e){}
+setLang((saved==='fr'||saved==='es'||saved==='ar')?saved:(!saved&&(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':(!saved&&(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')));
+var TOKEN=null;try{TOKEN=localStorage.getItem('roamigo_token')}catch(e){}
+function show(id){['#gate','#noesim','#load','#f'].forEach(function(x){$(x).hidden=(x!==id)})}
+function auth(){return {Authorization:'Bearer '+TOKEN}}
+if(!TOKEN){show('#gate')}else{
+  fetch(API+'/esims',{headers:auth()}).then(function(r){
+    if(r.status===401){try{localStorage.removeItem('roamigo_token')}catch(e){}TOKEN=null;show('#gate');return null}
+    if(!r.ok)throw 0;return r.json()}).then(function(d){
+    if(!d)return;ESIMS=d.esims||[];
+    if(!ESIMS.length){show('#noesim');return}
+    fillEsims();var q=new URLSearchParams(location.search).get('esim');if(q)$('#esim').value=q;show('#f')})
+  .catch(function(){$('#load').textContent=tx('e_net')});
+}
+$('#f').addEventListener('submit',function(ev){
+  ev.preventDefault();$('#err').textContent='';
+  var b={category:$('#cat').value,subject:$('#subject').value.trim(),message:$('#msg').value.trim(),lang:lang};
+  var id=$('#esim').value;if(id)b.esimId=id;
+  if(b.subject.length<3||b.message.length<10){$('#err').textContent=tx('e_req');return}
+  var go=$('#go');go.disabled=true;
+  fetch(API+'/tickets',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOKEN},body:JSON.stringify(b)}).then(function(r){
+    if(r.status===429)throw 'rate';if(r.status===401){show('#gate');throw 'auth'}if(r.status===403){show('#noesim');throw 'auth'}
+    if(!r.ok)throw 'bad';return r.json()}).then(function(d){
+    $('#f').hidden=true;$('#done').hidden=false;$('#ref').textContent=d.ref||'';window.scrollTo(0,0)})
+  .catch(function(e){go.disabled=false;if(e==='auth')return;$('#err').textContent=e==='rate'?tx('e_rate'):(e==='bad'?tx('e_req'):tx('e_net'))});
+});
+</script>
+<script src="/lang.js" defer></script>
+</body>
+</html>

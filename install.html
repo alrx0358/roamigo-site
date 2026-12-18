@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Install your eSIM – Roamigo</title>
+<style>
+:root{--navy:#0A1A3F;--blue:#0066FF;--cyan:#00D4C8;--mint:#16D18B;--sand:#F2F8FF;--ink:#111B33;--muted:#5d6985;--line:#dfe7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55}
+header{background:#071230;color:#fff;padding:18px 20px;font-weight:800;font-size:1.3rem}
+main{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+.box{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 18px 50px rgba(10,26,63,.08)}
+h1{margin:0 0 8px;font-size:1.7rem;line-height:1.15}
+p{margin:10px 0;color:var(--muted)}
+.btn{display:block;width:100%;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;padding:16px;border-radius:14px;margin:18px 0 8px}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:.9rem;background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:10px;word-break:break-all;color:var(--ink)}
+.hide{display:none}
+small{color:var(--muted)}
+label{font-weight:700;font-size:.85rem}
+button.cp{margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header>Roamigo</header>
+<main><div class="box">
+<div id="ok" class="hide">
+  <h1 id="t_h">Install your eSIM</h1>
+  <p id="t_p">Open this page on the phone that will use the eSIM, and connect it to Wi-Fi first.</p>
+  <a class="btn" id="go" href="#"></a>
+  <a class="btn alt hide" id="go2" href="#"></a>
+  <p><small id="t_note">If nothing happens, your phone may not support one-tap install. Use the manual details below, or scan the QR code from your e-mail on another screen.</small></p>
+  <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+  <h3 id="t_man" style="margin:0 0 8px">Manual installation</h3>
+  <label id="t_smdp">SM-DP+ address</label><div class="code" id="smdp"></div>
+  <label id="t_act" style="display:block;margin-top:10px">Activation code</label><div class="code" id="act"></div>
+  <button class="cp" id="cp" type="button">Copy</button>
+  <p><small id="t_where">iPhone: Settings &gt; Cellular &gt; Add eSIM &gt; Enter details manually. Android: Settings &gt; Network &amp; internet &gt; SIMs &gt; Add eSIM.</small></p>
+  <p><small id="t_once">An eSIM can only be installed once. Do not delete it from your phone afterwards.</small></p>
+</div>
+<div id="bad" class="hide">
+  <h1 id="b_h">Invalid link</h1>
+  <p id="b_p">This installation link is incomplete. Please open it again from your Roamigo e-mail, or contact contact@roamigo.travel.</p>
+</div>
+</div></main>
+<script>
+(function(){
+var fr=/^fr/i.test(navigator.language||'');
+var T=fr?{t_h:"Installer votre eSIM",t_p:"Ouvrez cette page sur le téléphone qui utilisera l'eSIM, connecté au Wi-Fi.",t_note:"Si rien ne se passe, votre téléphone ne gère peut-être pas l'installation en un clic. Utilisez la saisie manuelle ci-dessous, ou scannez le QR code de l'e-mail depuis un autre écran.",t_man:"Installation manuelle",t_smdp:"Adresse SM-DP+",t_act:"Code d'activation",t_where:"iPhone : Réglages > Données cellulaires > Ajouter une eSIM > Saisir les détails manuellement. Android : Paramètres > Réseau et Internet > SIM > Ajouter une eSIM.",t_once:"Une eSIM ne s'installe qu'une seule fois. Ne la supprimez pas ensuite de votre téléphone.",b_h:"Lien invalide",b_p:"Ce lien d'installation est incomplet. Rouvrez-le depuis votre e-mail Roamigo ou écrivez à contact@roamigo.travel.",ios:"Installer l'eSIM (iPhone)",and:"Installer l'eSIM (Android)",cp:"Copier",cpd:"Copié"}
+:{ios:"Install eSIM (iPhone)",and:"Install eSIM (Android)",cp:"Copy",cpd:"Copied"};
+Object.keys(T).forEach(function(k){var e=document.getElementById(k);if(e)e.textContent=T[k]});
+document.documentElement.lang=fr?'fr':'en';
+var raw='';try{raw=decodeURIComponent((location.hash||'').slice(1))}catch(e){}
+var m=/^LPA:1\$([A-Za-z0-9.\-]{3,100})\$([A-Za-z0-9_.\-]{1,100})$/.exec(raw);
+if(!m){document.getElementById('bad').className='';return}
+document.getElementById('ok').className='';
+document.getElementById('smdp').textContent=m[1];
+document.getElementById('act').textContent=m[2];
+var enc=encodeURIComponent(raw).replace(/%3A/g,':').replace(/%24/g,'$');
+var apple='https://esimsetup.apple.com/esim_qrcode_provisioning?carddata='+enc;
+var android='https://esimsetup.android.com/esim_qrcode_provisioning?carddata='+enc;
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+var isAnd=/Android/i.test(ua);
+var go=document.getElementById('go'),go2=document.getElementById('go2');
+if(isIOS){go.href=apple;go.textContent=T.ios}
+else if(isAnd){go.href=android;go.textContent=T.and}
+else{go.href=apple;go.textContent=T.ios;go2.href=android;go2.textContent=T.and;go2.className='btn alt'}
+document.getElementById('cp').onclick=function(){
+  var b=this;try{navigator.clipboard.writeText(raw).then(function(){b.textContent=T.cpd})}catch(e){}
+};
+})();
+</script>
+</body>
+</html>

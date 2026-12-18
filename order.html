@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your eSIM – Roamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A3F;--navy2:#071230;--blue:#0066FF;--cyan:#00D4C8;--mint:#16D18B;--coral:#FF3D71;--orange:#FF7A00;--sand:#F2F8FF;--ink:#111B33;--muted:#5d6985;--line:#dfe7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.05;margin:0;letter-spacing:-.025em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+header{background:var(--navy2);color:#fff}
+.bar{max-width:760px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;color:#fff;text-decoration:none}
+.logo i{display:block;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:.8rem;padding:6px 11px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 70px}
+.box{background:#fff;border-radius:28px;padding:30px 26px;box-shadow:0 18px 50px rgba(10,26,63,.08)}
+.hello{display:flex;align-items:center;gap:12px;color:#0a8f5c;font-weight:700;margin-bottom:10px}
+.tick{width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none}
+.tick svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:800}
+.plan{color:var(--muted);margin:8px 0 0;font-size:1.1rem}
+.qrwrap{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-top:28px}
+.qr{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;width:240px;height:240px;display:grid;place-items:center}
+.qr svg,.qr img{width:100%;height:100%;display:block}
+.qr p{font-size:.9rem;color:var(--muted);text-align:center;margin:0}
+.side p{margin:0 0 14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;border:0;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+h2{font-size:1.45rem;margin:34px 0 12px}
+ol.st{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.st li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--sand);padding:14px 16px;border-radius:16px}
+ol.st li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-family:'Bricolage Grotesque',sans-serif}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);padding:8px 18px;border-radius:99px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.manual{display:grid;gap:12px}
+.field{background:var(--sand);border-radius:16px;padding:12px 14px}
+.field small{display:block;color:var(--muted);font-size:.82rem}
+.field .v{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.field code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;word-break:break-all}
+.cp{font:inherit;font-weight:700;font-size:.85rem;border:0;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;flex:none}
+.note{margin-top:26px;background:#fff7e6;border:1px solid #ffe2a8;border-radius:16px;padding:14px 16px;color:#6b4a00;font-size:.95rem}
+.center{text-align:center;padding:40px 10px}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--blue);animation:sp .9s linear infinite;margin:0 auto 18px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hide{display:none!important}
+@media(max-width:620px){.qrwrap{grid-template-columns:1fr;justify-items:center;text-align:center}.side{width:100%}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230066FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300D4C8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%2210%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%28-3.750%20-7.500%29%20scale%281.25%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M10%2023V20A5%202%200%200%201%2020%2020V23%22/%3E%3Cpath%20d%3D%22M6%2023V18A9%204%200%200%201%2024%2018V23%22%20opacity%3D%22.75%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .logo{font-family:'Cairo','DM Sans',system-ui,sans-serif}
+html[dir=rtl] .logo{direction:ltr}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.3}
+html[dir=rtl] .usd{font-size:.8rem;color:var(--muted,#5d6985);margin-top:2px;direction:ltr;text-align:right}
+html[dir=rtl] .pcard .pr{direction:rtl}
+@media(max-width:480px){html[dir=rtl] .bar{gap:6px}html[dir=rtl] .btn-sm{padding:7px 10px;font-size:.8rem}html[dir=rtl] #hs{display:none}}
+html[dir=rtl]{overflow-x:hidden}
+html[dir=rtl] .rmg-was{margin:0 8px}
+html[dir=rtl] body{overflow-x:clip}
+html[dir=rtl] dialog .x,html[dir=rtl] .x{right:auto;left:14px}
+html[dir=rtl] dialog h2{padding-inline-end:0;padding-inline-start:40px}
+
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="/"><i></i>Roamigo</a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button><button data-l="ar" aria-pressed="false">AR</button></div>
+</div></header>
+<main>
+  <div class="box center" id="wait" aria-live="polite">
+    <div class="spin"></div>
+    <h2 style="margin:0 0 8px" data-i="w_h">Preparing your eSIM…</h2>
+    <p style="color:var(--muted);margin:0" data-i="w_p">Your payment went through. This usually takes a few seconds. Please keep this page open.</p>
+  </div>
+
+  <div class="box center hide" id="fail">
+    <h2 style="margin:0 0 8px" data-i="f_h">We could not finish your order</h2>
+    <p style="color:var(--muted)" data-i="f_p">Your payment was received, but your eSIM could not be delivered yet. We will fix this. Write to us and include the address of this page.</p>
+    <a class="btn" href="mailto:contact@roamigo.travel" data-i="f_b">Contact support</a>
+  </div>
+
+  <div class="box center hide" id="lost">
+    <h2 style="margin:0 0 8px" data-i="l_h">Order not found</h2>
+    <p style="color:var(--muted)" data-i="l_p">This page needs the link you received after paying. If you need help, write to us.</p>
+    <a class="btn" href="mailto:contact@roamigo.travel" data-i="f_b">Contact support</a>
+  </div>
+
+  <div class="box hide" id="ok">
+    <div class="hello"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i="o_paid">Payment received</span></div>
+    <h1 data-i="o_h">Your eSIM is ready</h1>
+    <p class="plan" id="plan"></p>
+
+    <div class="qrwrap">
+      <div class="qr" id="qr"><p data-i="o_qrload">Loading QR code…</p></div>
+      <div class="side">
+        <p data-i="o_scan">Scan this QR code with the phone you are going to travel with. You can scan it from a second screen, or print it.</p>
+        <a class="btn hide" id="apple" href="#" data-i="o_apple">Install on this iPhone</a>
+      </div>
+    </div>
+
+    <h2 data-i="o_how">How to install</h2>
+    <div class="tabs" role="group" aria-label="Phone">
+      <button id="t_ios" aria-pressed="true">iPhone</button><button id="t_and" aria-pressed="false">Android</button>
+    </div>
+    <ol class="st" id="s_ios">
+      <li data-i="i1">Connect to Wi-Fi.</li>
+      <li data-i="i2">Open Settings, then Mobile Service (or Cellular), then Add eSIM.</li>
+      <li data-i="i3">Choose Use QR Code and scan the code above.</li>
+      <li data-i="i4">Name the plan “Roamigo” and keep your main line for calls and messages.</li>
+      <li data-i="i5">When you land, turn on the Roamigo line and switch on Data Roaming for it.</li>
+    </ol>
+    <ol class="st hide" id="s_and">
+      <li data-i="a1">Connect to Wi-Fi.</li>
+      <li data-i="a2">Open Settings, then Connections, then SIM manager, then Add eSIM (menus vary by phone).</li>
+      <li data-i="a3">Choose Scan QR code and scan the code above.</li>
+      <li data-i="a4">Name the plan “Roamigo”.</li>
+      <li data-i="a5">When you land, turn on the Roamigo SIM for mobile data and switch on Data Roaming for it.</li>
+    </ol>
+
+    <h2 data-i="m_h">Can’t scan? Enter the details by hand</h2>
+    <div class="manual">
+      <div class="field"><small data-i="m_smdp">SM-DP+ address</small><div class="v"><code id="f_smdp"></code><button class="cp" data-c="f_smdp" data-i="cp">Copy</button></div></div>
+      <div class="field"><small data-i="m_code">Activation code</small><div class="v"><code id="f_code"></code><button class="cp" data-c="f_code" data-i="cp">Copy</button></div></div>
+      <div class="field"><small data-i="m_lpa">Full activation string</small><div class="v"><code id="f_lpa"></code><button class="cp" data-c="f_lpa" data-i="cp">Copy</button></div></div>
+    </div>
+
+    <div class="note"><b data-i="n_t">Keep this page.</b> <span data-i="n_p">Save this link or take a screenshot. A QR code can only be installed once: do not delete the eSIM from your phone afterwards, or you will lose it. Your plan starts the first time it connects at your destination.</span></div>
+    <p style="margin:22px 0 0;color:var(--muted);font-size:.95rem"><span data-i="n_acc">We also sent these details to your email. To see this eSIM again later, use “Find my eSIMs”: we send a code to the email you paid with.</span> <a href="/?find=1" data-i="n_open">Find my eSIMs</a></p>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:.95rem"><span data-i="n_mk">Want to buy faster next time? Create a free account with the same email (optional).</span> <a href="/?signup=1" data-i="n_mkb">Create an account</a></p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
+<script>
+(function(){
+var API='https://esim-backend-wvcu.onrender.com';
+var T={ar:{"w_h": "نجهّز شريحة eSIM الخاصة بك…", "w_p": "تم استلام دفعتك. يستغرق الأمر عادةً بضع ثوانٍ. أبقِ هذه الصفحة مفتوحة.", "f_h": "لم نتمكن من إكمال طلبك", "f_p": "استلمنا دفعتك لكن تعذّر تسليم شريحة eSIM حتى الآن. سنعالج الأمر. راسلنا مع ذكر عنوان هذه الصفحة.", "f_b": "التواصل مع الدعم", "l_h": "الطلب غير موجود", "l_p": "تحتاج هذه الصفحة إلى الرابط الذي وصلك بعد الدفع. إذا احتجت إلى مساعدة فراسلنا.", "o_paid": "تم استلام الدفعة", "o_h": "شريحة eSIM جاهزة", "o_qrload": "جارٍ تحميل رمز QR…", "o_scan": "امسح رمز QR هذا بالهاتف الذي ستسافر به. يمكنك مسحه من شاشة ثانية أو طباعته.", "o_apple": "التثبيت على هذا الـ iPhone", "o_how": "كيفية التثبيت", "i1": "اتصل بشبكة واي فاي.", "i2": "افتح الإعدادات ثم بيانات الجوال (أو خدمة الجوال) ثم إضافة eSIM.", "i3": "اختر استخدام رمز QR وامسح الرمز أعلاه.", "i4": "سمِّ الباقة «Roamigo» وأبقِ خطك الأساسي للمكالمات والرسائل.", "i5": "عند وصولك، فعّل خط Roamigo وشغّل تجوال البيانات له.", "a1": "اتصل بشبكة واي فاي.", "a2": "افتح الإعدادات ثم الاتصالات ثم مدير بطاقات SIM ثم إضافة eSIM (تختلف القوائم حسب الهاتف).", "a3": "اختر مسح رمز QR وامسح الرمز أعلاه.", "a4": "سمِّ الباقة «Roamigo».", "a5": "عند وصولك، فعّل شريحة Roamigo لبيانات الجوال وشغّل تجوال البيانات لها.", "m_h": "لا تستطيع المسح؟ أدخل البيانات يدويًا", "m_smdp": "عنوان SM-DP+", "m_code": "رمز التفعيل", "m_lpa": "سلسلة التفعيل الكاملة", "cp": "نسخ", "n_t": "احفظ هذه الصفحة.", "n_p": "احفظ هذا الرابط أو التقط لقطة شاشة. رمز QR يمكن تثبيته مرة واحدة فقط: لا تحذف شريحة eSIM من هاتفك بعد ذلك وإلا فقدتها. تبدأ باقتك عند أول اتصال في وجهتك.", "n_acc": "أرسلنا لك هذه البيانات أيضًا بالبريد الإلكتروني. لعرض هذه الشريحة لاحقًا استخدم «اعثر على شرائح eSIM الخاصة بي»: نرسل رمزًا إلى البريد الذي دفعت به.", "n_mk": "تريد الشراء أسرع في المرة القادمة؟ أنشئ حسابًا مجانيًا بالبريد نفسه (اختياري).", "n_mkb": "إنشاء حساب", "n_open": "اعثر على شرائح eSIM الخاصة بي"},es:{"w_h": "Preparando tu eSIM…", "w_p": "Tu pago se ha recibido. Suele tardar unos segundos. Mantén esta página abierta.", "f_h": "No hemos podido completar tu pedido", "f_p": "Hemos recibido tu pago, pero tu eSIM aún no se ha podido entregar. Vamos a solucionarlo. Escríbenos indicando la dirección de esta página.", "f_b": "Contactar con soporte", "l_h": "Pedido no encontrado", "l_p": "Esta página necesita el enlace que recibiste después del pago. Si necesitas ayuda, escríbenos.", "o_paid": "Pago recibido", "o_h": "Tu eSIM está lista", "o_qrload": "Cargando el código QR…", "o_scan": "Escanea este código QR con el teléfono que llevarás de viaje. Puedes escanearlo desde una segunda pantalla o imprimirlo.", "o_apple": "Instalar en este iPhone", "o_how": "Cómo instalarla", "i1": "Conéctate a una red Wi-Fi.", "i2": "Abre Ajustes, luego Datos móviles (o Servicio móvil) y después Añadir eSIM.", "i3": "Elige Usar código QR y escanea el código de arriba.", "i4": "Ponle al plan el nombre «Roamigo» y mantén tu línea principal para llamadas y mensajes.", "i5": "Al llegar, activa la línea Roamigo y activa el roaming de datos para ella.", "a1": "Conéctate a una red Wi-Fi.", "a2": "Abre Ajustes, luego Conexiones, luego Administrador de tarjetas SIM y después Añadir eSIM (los menús varían según el teléfono).", "a3": "Elige Escanear código QR y escanea el código de arriba.", "a4": "Ponle al plan el nombre «Roamigo».", "a5": "Al llegar, activa la SIM de Roamigo para datos móviles y activa el roaming de datos para ella.", "m_h": "¿No puedes escanear? Introduce los datos a mano", "m_smdp": "Dirección SM-DP+", "m_code": "Código de activación", "m_lpa": "Cadena de activación completa", "cp": "Copiar", "n_t": "Guarda esta página.", "n_p": "Guarda este enlace o haz una captura de pantalla. Un código QR solo se puede instalar una vez: no elimines después la eSIM de tu teléfono, o la perderás. Tu plan empieza la primera vez que te conectas en tu destino.", "n_acc": "También te hemos enviado estos datos por correo. Para volver a ver esta eSIM más adelante, usa «Encuentra mis eSIM»: enviamos un código al correo con el que pagaste.", "n_mk": "¿Quieres comprar más rápido la próxima vez? Crea una cuenta gratuita con el mismo correo (opcional).", "n_mkb": "Crear una cuenta", "n_open": "Encuentra mis eSIM"},fr:{w_h:"Préparation de votre eSIM…",w_p:"Votre paiement est bien passé. Cela prend en général quelques secondes. Gardez cette page ouverte.",f_h:"Nous n'avons pas pu terminer votre commande",f_p:"Votre paiement est bien reçu, mais votre eSIM n'a pas encore pu être livrée. Nous allons régler cela. Écrivez-nous en indiquant l'adresse de cette page.",f_b:"Contacter le support",l_h:"Commande introuvable",l_p:"Cette page a besoin du lien reçu après le paiement. Si vous avez besoin d'aide, écrivez-nous.",o_paid:"Paiement reçu",o_h:"Votre eSIM est prête",o_qrload:"Chargement du QR code…",o_scan:"Scannez ce QR code avec le téléphone que vous emporterez en voyage. Vous pouvez le scanner depuis un deuxième écran, ou l'imprimer.",o_apple:"Installer sur cet iPhone",o_how:"Comment l'installer",i1:"Connectez-vous au Wi-Fi.",i2:"Ouvrez Réglages, puis Données mobiles (ou Service cellulaire), puis Ajouter une eSIM.",i3:"Choisissez Utiliser un QR code et scannez le code ci-dessus.",i4:"Nommez le forfait « Roamigo » et gardez votre ligne principale pour les appels et messages.",i5:"À l'arrivée, activez la ligne Roamigo et activez l'itinérance des données pour elle.",a1:"Connectez-vous au Wi-Fi.",a2:"Ouvrez Paramètres, puis Connexions, puis Gestionnaire de cartes SIM, puis Ajouter une eSIM (les menus varient selon le téléphone).",a3:"Choisissez Scanner le QR code et scannez le code ci-dessus.",a4:"Nommez le forfait « Roamigo ».",a5:"À l'arrivée, activez la SIM Roamigo pour les données mobiles et activez l'itinérance des données pour elle.",m_h:"Impossible de scanner ? Saisissez les informations à la main",m_smdp:"Adresse SM-DP+",m_code:"Code d'activation",m_lpa:"Chaîne d'activation complète",cp:"Copier",n_t:"Gardez cette page.",n_p:"Enregistrez ce lien ou faites une capture d'écran. Un QR code ne s'installe qu'une seule fois : ne supprimez pas l'eSIM de votre téléphone ensuite, sinon vous la perdrez. Votre forfait démarre à la première connexion à destination.",n_acc:"Nous vous avons aussi envoyé ces informations par e-mail. Pour revoir cette eSIM plus tard, utilisez « Retrouver mes eSIM » : nous envoyons un code à l'e-mail utilisé pour payer.",n_mk:"Envie d'acheter plus vite la prochaine fois ? Créez un compte gratuit avec le même e-mail (facultatif).",n_mkb:"Créer un compte",n_open:"Retrouver mes eSIM"},
+ en:{copied:'Copied',fr_copied:'Copié',plan:function(p,l){return p.country+' · '+p.dataGb+' GB · '+p.validityDays+' days'}}};
+var EN={},lang='en',data=null;
+function $(s){return document.querySelector(s)}
+document.querySelectorAll('[data-i]').forEach(function(e){EN[e.dataset.i]=e.textContent});
+function planText(){if(!data)return;var p=data.plan;$('#plan').textContent=lang==='fr'?p.country+' · '+p.dataGb+' Go · '+p.validityDays+' jours':lang==='ar'?p.country+' · '+p.dataGb+' GB · '+p.validityDays+' أيام':lang==='es'?p.country+' · '+p.dataGb+' GB · '+p.validityDays+' días':p.country+' · '+p.dataGb+' GB · '+p.validityDays+' days'}
+function setL(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(function(e){var v=l!=='en'?T[l][e.dataset.i]:EN[e.dataset.i];if(v)e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  planText();try{localStorage.setItem('roamigo_lang',l)}catch(e){}if(window.renderRoamigoFooter)window.renderRoamigoFooter(l)}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setL(b.dataset.l)}});
+var sv=null;try{sv=localStorage.getItem('roamigo_lang')}catch(e){}
+if(sv==='fr'||sv==='es'||sv==='ar')setL(sv);
+
+function show(id){['wait','fail','lost','ok'].forEach(function(x){$('#'+x).classList.toggle('hide',x!==id)})}
+$('#t_ios').onclick=function(){tab(true)};$('#t_and').onclick=function(){tab(false)};
+function tab(ios){$('#t_ios').setAttribute('aria-pressed',ios);$('#t_and').setAttribute('aria-pressed',!ios);$('#s_ios').classList.toggle('hide',!ios);$('#s_and').classList.toggle('hide',ios)}
+if(/android/i.test(navigator.userAgent))tab(false);
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){
+  var t=document.getElementById(b.dataset.c).textContent,old=b.textContent;
+  function done(){b.textContent=lang==='fr'?'Copié':lang==='es'?'Copiado':lang==='ar'?'تم النسخ':'Copied';setTimeout(function(){b.textContent=lang==='fr'?'Copier':lang==='es'?'Copiar':lang==='ar'?'نسخ':'Copy'},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else done()}});
+
+function drawQr(text,tries){
+  if(window.qrcode){var q=qrcode(0,'M');q.addData(text);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});return}
+  if((tries||0)<40)return setTimeout(function(){drawQr(text,(tries||0)+1)},250);
+  $('#qr').innerHTML='<p>'+(lang==='fr'?'QR code indisponible. Utilisez les informations ci-dessous.':lang==='es'?'Código QR no disponible. Usa los datos de abajo.':lang==='ar'?'رمز QR غير متاح. استخدم البيانات أدناه.':'QR code unavailable. Use the details below.')+'</p>';
+}
+function ready(d){
+  data=d;planText();
+  $('#f_smdp').textContent=d.esim.smdpAddress;$('#f_code').textContent=d.esim.activationCode;$('#f_lpa').textContent=d.esim.lpa;
+  var a=$('#apple');
+  if(/iPhone|iPad/i.test(navigator.userAgent)){a.href='https://esimsetup.apple.com/esim_qrcode_provisioning?carddata='+encodeURIComponent(d.esim.lpa);a.classList.remove('hide')}
+  show('ok');drawQr(d.esim.lpa);
+  try{
+    if(d.order){
+      var info={id:sid,value:d.order.amountCents/100,currency:String(d.order.currency||'usd').toUpperCase(),planId:d.order.planId,country:d.plan.countryCode,name:d.plan.country+' '+d.plan.dataGb+'GB '+d.plan.validityDays+'d'};
+      if(window.roamigoPurchase)window.roamigoPurchase(info);else(window.__rp=window.__rp||[]).push(info);
+    }
+  }catch(e){}
+}
+
+var sid=new URLSearchParams(location.search).get('session_id');
+if(!sid||!/^(cs_(test|live)_[A-Za-z0-9]{10,200}|[A-Z0-9]{10,40})$/.test(sid)){show('lost')}
+else{
+  var n=0;
+  (function poll(){
+    fetch(API+'/checkout/result?session_id='+encodeURIComponent(sid),{cache:'no-store'})
+    .then(function(r){if(r.status===400)throw 'bad';if(!r.ok)throw 'err';return r.json()})
+    .then(function(d){
+      if(d.status==='ready')return ready(d);
+      if(d.status==='failed')return show('fail');
+      if(++n>60)return show('fail');
+      setTimeout(poll,2000);
+    }).catch(function(e){if(e==='bad')return show('lost');if(++n>60)return show('fail');setTimeout(poll,3000)});
+  })();
+}
+})();
+</script>
+<script src="/footer.js"></script>
+<script>
+/* ouverte dans la fenêtre de paiement d'une page pays : liens hors du cadre + bouton de fermeture côté page parente */
+if(window.top!==window.self){try{var bs=document.createElement('base');bs.target='_top';document.head.appendChild(bs);parent.postMessage({roamigo:'order'},location.origin)}catch(e){}}
+</script>
+<script src="/lang.js" defer></script>
+</body>
+</html>
