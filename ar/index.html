@@ -401,6 +401,49 @@ html[dir=rtl] dialog h2{padding-inline-end:0;padding-inline-start:40px}
 }
 @media(max-width:480px){#hs{display:none}.mnb{width:36px;height:36px;flex-basis:36px}}
 </style>
+<style>
+/* Cartes de destinations (section Forfaits) + bandeau d'accueil plus compact. */
+.hero{min-height:0;padding:100px 0 56px}
+@media(max-width:900px){.hero .stage{display:none}}
+#ptype,.mhead,#mcards{display:none!important}
+.dhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-top:26px;border-bottom:2px solid var(--line)}
+.dtabs{display:flex;gap:28px}
+.dtabs button{font:inherit;font-weight:700;font-size:1.05rem;background:none;border:0;cursor:pointer;padding:0 2px 12px;margin-bottom:-2px;color:var(--muted);border-bottom:3px solid transparent;text-align:start}
+.dtabs button small{display:block;font-size:.82rem;font-weight:500;color:var(--muted)}
+.dtabs button[aria-pressed=true]{color:var(--navy);border-bottom-color:var(--blue)}
+.dtabs button:focus-visible,.dall:focus-visible,.dc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dall{font:inherit;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;padding:0 0 14px;display:inline-flex;align-items:center;gap:6px}
+.dgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 8px}
+.dc{display:flex;align-items:center;gap:16px;width:100%;font:inherit;text-align:start;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:22px;padding:12px 14px 12px 12px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.dc:hover{border-color:#9cc2ff}
+.dc[aria-pressed=true]{background:#EEF5FF;border-color:var(--blue);box-shadow:0 10px 30px rgba(0,102,255,.14)}
+.dimg{position:relative;flex:0 0 76px;width:76px;height:76px}
+.dimg img,.dtile{width:76px;height:76px;border-radius:16px;object-fit:cover;display:flex;align-items:center;justify-content:center}
+.dtile{color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35rem}
+.dcc{position:absolute;inset-inline-end:-6px;bottom:-6px;background:#fff;color:var(--navy);border:2px solid var(--sand);border-radius:8px;font-size:.72rem;font-weight:800;padding:1px 6px;letter-spacing:.03em}
+.dtx{flex:1 1 auto;min-width:0}
+.dtx b{display:block;font-size:1.1rem;color:var(--navy);line-height:1.25}
+.dtx small{display:block;color:var(--muted);font-size:.92rem;margin-top:1px}
+.dfrom{display:block;margin-top:3px;font-weight:700;color:var(--navy)}
+.dgo{flex:0 0 38px;width:38px;height:38px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:var(--sand);color:var(--navy)}
+.dc[aria-pressed=true] .dgo{background:var(--blue);color:#fff}
+html[dir=rtl] .dgo svg{transform:scaleX(-1)}
+@media(max-width:900px){.dgrid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .dhead{flex-direction:column;align-items:stretch;border-bottom:0}
+  .dtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#fff;border:2px solid var(--line);border-radius:99px}
+  .dtabs button{border:0;border-radius:99px;padding:11px 4px;margin:0;text-align:center;color:var(--navy)}
+  .dtabs button small{display:none}
+  .dtabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+  .dall{order:3;justify-content:center;padding:6px 0 0}
+  .dgrid2{grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .dc{gap:14px;padding:10px 12px 10px 10px;border-radius:20px}
+  .dimg{flex-basis:60px;width:60px;height:60px}
+  .dimg img,.dtile{width:60px;height:60px;border-radius:14px}
+  .dtile{font-size:1.1rem}
+  .dgo{flex-basis:34px;width:34px;height:34px}
+}
+</style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
@@ -450,6 +493,32 @@ html[dir=rtl] dialog h2{padding-inline-end:0;padding-inline-start:40px}
 
 <div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
 
+<section class="plans" id="plans"><div class="wrap">
+  <h2 data-i="pl_h">اختر باقتك. اشترِها من هنا.</h2>
+  <p class="sub" data-i="pl_sub">أسعار مباشرة، دفعة واحدة، بدون اشتراك. اختر باقة، وأدخل بريدك الإلكتروني، وادفع بالبطاقة أو PayPal، واحصل على رمز QR في الصفحة التالية. لا حاجة إلى حساب.</p>
+  <div class="dhead"><div class="dtabs" id="dtabs" role="group" aria-label="نوع الباقة"></div><button type="button" class="dall" id="dall" aria-controls="cchips" hidden></button></div>
+  <div class="dgrid2" id="dcards"></div>
+<div class="rtabs ptype" id="ptype" role="group" aria-label="نوع الباقة">
+    <button type="button" data-t="regional" aria-pressed="true"><span data-i="pt_r">باقة إقليمية</span><small data-i="pt_r_s">عدة دول</small></button>
+    <button type="button" data-t="local" aria-pressed="false"><span data-i="pt_l">باقة محلية</span><small data-i="pt_l_s">دولة واحدة</small></button>
+    <button type="button" data-t="intl" aria-pressed="false"><span data-i="pt_i">باقة دولية</span><small data-i="pt_i_s">حول العالم</small></button>
+  </div>
+<div class="mhead"><h3>eSIM متعددة الدول: باقة واحدة لعدة دول</h3><p data-i="mc_p_x">One QR code for your whole trip. Ideal if you cross borders.</p></div>
+  <div class="mcards" id="mcards">
+    <button type="button" class="mcard" data-cc="EU"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_eu">أوروبا</b><small data-i="mc_eu_s">34 دولة</small><em><span data-i="mc_from">من</span> <u>$1.99</u></em></button>
+    <button type="button" class="mcard" data-cc="WORLD"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_world">العالم</b><small data-i="mc_world_s">117 دولة</small><em><span data-i="mc_from">من</span> <u>$7.99</u></em></button>
+    <button type="button" class="mcard" data-cc="NAMER"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_na">أمريكا الشمالية</b><small data-i="mc_na_s">أمريكا · كندا · المكسيك</small><em><span data-i="mc_from">من</span> <u>$3.99</u></em></button>
+    <button type="button" class="mcard" data-cc="SAMER"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_sa">أمريكا الجنوبية</b><small data-i="mc_sa_s">6 دول</small><em><span data-i="mc_from">من</span> <u>$4.99</u></em></button>
+  </div>
+  <div class="rtabs" id="rtabs" role="group" aria-label="القارة"></div>
+  <div class="cchips" id="cchips" role="group" aria-label="الدولة"></div>
+  <div id="pbody"><div class="pmsg"><span class="spin"></span><span data-i="pl_load">جارٍ تحميل الأسعار المباشرة. قد يستغرق ذلك بضع ثوانٍ.</span></div></div>
+  <p class="pnote" data-i="pl_note">شراء لمرة واحدة. تبدأ باقتك عند أول اتصال في وجهتك. الأسعار بالريال السعودي تقريبية (1 دولار = 3.75 ريال)، ويُخصم المبلغ من بطاقتك بالدولار الأمريكي (USD).</p>
+  <p class="who" id="who" hidden></p>
+  <p class="who" id="perr" style="color:#c0123f" role="alert"></p>
+  <div class="cchk" id="cchk"></div>
+</div></section>
+
 <section id="how"><div class="wrap">
   <h2 data-i="how">متصل في ثلاث خطوات</h2>
   <p class="sub" data-i="howsub">من اختيار الدولة إلى الاتصال تستغرق العملية نحو دقيقة واحدة.</p>
@@ -483,29 +552,6 @@ html[dir=rtl] dialog h2{padding-inline-end:0;padding-inline-start:40px}
   </div>
 </div></section>
 
-<section class="plans" id="plans"><div class="wrap">
-  <h2 data-i="pl_h">اختر باقتك. اشترِها من هنا.</h2>
-  <p class="sub" data-i="pl_sub">أسعار مباشرة، دفعة واحدة، بدون اشتراك. اختر باقة، وأدخل بريدك الإلكتروني، وادفع بالبطاقة أو PayPal، واحصل على رمز QR في الصفحة التالية. لا حاجة إلى حساب.</p>
-<div class="rtabs ptype" id="ptype" role="group" aria-label="نوع الباقة">
-    <button type="button" data-t="regional" aria-pressed="true"><span data-i="pt_r">باقة إقليمية</span><small data-i="pt_r_s">عدة دول</small></button>
-    <button type="button" data-t="local" aria-pressed="false"><span data-i="pt_l">باقة محلية</span><small data-i="pt_l_s">دولة واحدة</small></button>
-    <button type="button" data-t="intl" aria-pressed="false"><span data-i="pt_i">باقة دولية</span><small data-i="pt_i_s">حول العالم</small></button>
-  </div>
-<div class="mhead"><h3>eSIM متعددة الدول: باقة واحدة لعدة دول</h3><p data-i="mc_p_x">One QR code for your whole trip. Ideal if you cross borders.</p></div>
-  <div class="mcards" id="mcards">
-    <button type="button" class="mcard" data-cc="EU"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_eu">أوروبا</b><small data-i="mc_eu_s">34 دولة</small><em><span data-i="mc_from">من</span> <u>$1.99</u></em></button>
-    <button type="button" class="mcard" data-cc="WORLD"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_world">العالم</b><small data-i="mc_world_s">117 دولة</small><em><span data-i="mc_from">من</span> <u>$7.99</u></em></button>
-    <button type="button" class="mcard" data-cc="NAMER"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_na">أمريكا الشمالية</b><small data-i="mc_na_s">أمريكا · كندا · المكسيك</small><em><span data-i="mc_from">من</span> <u>$3.99</u></em></button>
-    <button type="button" class="mcard" data-cc="SAMER"><span class="mnew" data-i="mc_new">جديد</span><b data-i="mc_sa">أمريكا الجنوبية</b><small data-i="mc_sa_s">6 دول</small><em><span data-i="mc_from">من</span> <u>$4.99</u></em></button>
-  </div>
-  <div class="rtabs" id="rtabs" role="group" aria-label="القارة"></div>
-  <div class="cchips" id="cchips" role="group" aria-label="الدولة"></div>
-  <div id="pbody"><div class="pmsg"><span class="spin"></span><span data-i="pl_load">جارٍ تحميل الأسعار المباشرة. قد يستغرق ذلك بضع ثوانٍ.</span></div></div>
-  <p class="pnote" data-i="pl_note">شراء لمرة واحدة. تبدأ باقتك عند أول اتصال في وجهتك. الأسعار بالريال السعودي تقريبية (1 دولار = 3.75 ريال)، ويُخصم المبلغ من بطاقتك بالدولار الأمريكي (USD).</p>
-  <p class="who" id="who" hidden></p>
-  <p class="who" id="perr" style="color:#c0123f" role="alert"></p>
-  <div class="cchk" id="cchk"></div>
-</div></section>
 
 <section class="dest" id="dest"><div class="wrap">
   <h2 data-i="dest">ما وجهتك القادمة؟</h2>
@@ -702,8 +748,56 @@ function cname(cc,fb){
   var n=CN[cc];return n?n[lang==='fr'?1:0]:fb}
 var REGS=['Multi-pays','Europe','Asie','Amériques','Moyen-Orient','Afrique','Océanie'];
 var RL={'Multi-pays':['Multi-country','Multi-pays','Multipaís','متعددة الدول'],Europe:['Europe','Europe','Europa','أوروبا'],'Asie':['Asia','Asie','Asia','آسيا'],'Amériques':['Americas','Amériques','América','الأمريكتان'],'Moyen-Orient':['Middle East','Moyen-Orient','Oriente Medio','الشرق الأوسط'],Afrique:['Africa','Afrique','África','أفريقيا'],'Océanie':['Oceania','Océanie','Oceanía','أوقيانوسيا']};
-var pickedReg=null,showAll=false,CAP=16,ptype='regional',lastLocal=null;
+var pickedReg=null,showAll=false,CAP=16,ptype='local',lastLocal=null;
 function tx(k){return lang!=='en'?T[lang][k]:{pl_buy:'Buy',pl_pop:'Popular',pl_cshow:'Show included countries',pl_chide:'Hide included countries',pl_multi:'One plan for several countries, handy if you travel through more than one.',pl_err:'Could not load prices right now.',pl_err2:'See plans in the app'}[k]}
+/* Cartes de destinations : pilotent ptype / pickedCC puis renderPlans() affiche les forfaits (#pbody) comme avant. */
+var DST={"loc":"باقات محلية","locS":"دولة واحدة","reg":"باقات إقليمية","regS":"عدة دول بشريحة واحدة","all":"كل الوجهات","less":"عرض أقل","cnt":" دولة","na":"الولايات المتحدة · كندا · المكسيك","label":"نوع الباقة","city":{"FR":"باريس","JP":"طوكيو","US":"نيويورك","TR":"إسطنبول","AE":"دبي","MA":"مراكش","IT":"روما","ES":"مدريد","TH":"بانكوك"}},dAll=false;
+var DPOP=['FR','JP','US','TR','AE','MA','IT','ES','TH'],DREG=['EU','WORLD','NAMER','SAMER'];
+var DIMG={FR:'paris',JP:'tokyo',US:'newyork',TR:'istanbul',AE:'dubai',MA:'marrakech'};
+function dSrc(cc){return DIMG[cc]?'/img/'+DIMG[cc]+'.jpg':'/img/countries/'+cc.toLowerCase()+'.jpg'}
+function dTile(cc,multi,globe){return '<span class="dtile" style="background:linear-gradient(135deg,'+(DTINT[cc]||'#0066FF')+',#00D4C8)">'+(multi?globe:cc)+'</span>'}
+var DTINT={IT:'#1f8a5b',ES:'#c4471c',TH:'#2a4fb8',EU:'#0066FF',WORLD:'#0A1A3F',NAMER:'#0b7a75',SAMER:'#7a3fb8'};
+function dEsc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dScroll(){var el=document.getElementById('pbody');if(!el)return;var r=el.getBoundingClientRect();if(r.top>0&&r.top<innerHeight*.6)return;
+  var hd=document.querySelector('header'),y=r.top+pageYOffset-((hd?hd.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function dPick(cc){var multi=DREG.indexOf(cc)>=0;
+  if(multi){if(ptype==='local')lastLocal=pickedCC;ptype=cc==='WORLD'?'intl':'regional';pickedReg='Multi-pays'}else ptype='local';
+  pickedCC=cc;renderPlans();dScroll()}
+function renderDest(){
+  var box=document.getElementById('dcards');if(!box||!PLANS)return;
+  var has={},first={};PLANS.forEach(function(p){if(!has[p.countryCode]){has[p.countryCode]=1;first[p.countryCode]=p}});
+  var isLoc=ptype==='local',list;
+  if(isLoc){list=DPOP.filter(function(c){return has[c]});
+    if(pickedCC&&has[pickedCC]&&list.indexOf(pickedCC)<0){list.unshift(pickedCC);if(list.length>9)list.pop()}}
+  else list=DREG.filter(function(c){return has[c]});
+  var arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var globe='<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+  var h='';
+  list.forEach(function(cc){
+    var p=first[cc],multi=DREG.indexOf(cc)>=0,name=cname(cc,p.country),meta;
+    if(multi){var n=p.countries?p.countries.length:0;meta=cc==='NAMER'?DST.na:(n?n+DST.cnt:'')}
+    else meta=DST.city[cc]||(RL[p.region]?RL[p.region][I3()]:'');
+    var img='<img src="'+dSrc(cc)+'" alt="" loading="lazy" width="76" height="76">';
+    var m=priceFrom(cc);
+    h+='<button type="button" class="dc" data-cc="'+cc+'" aria-pressed="'+(cc===pickedCC)+'"><span class="dimg">'+img+(multi?'':'<span class="dcc">'+cc+'</span>')+'</span>'+
+      '<span class="dtx"><b>'+dEsc(name)+'</b>'+(meta?'<small>'+dEsc(meta)+'</small>':'')+(m!=null?'<span class="dfrom">'+dEsc(fmtFrom(m))+'</span>':'')+'</span><span class="dgo">'+arrow+'</span></button>';
+  });
+  box.innerHTML=h;
+  box.querySelectorAll('.dc img').forEach(function(im){im.onerror=function(){var d=im.closest('.dimg'),c=im.closest('.dc').dataset.cc,k=d.querySelector('.dcc');if(k)k.remove();im.outerHTML=dTile(c,DREG.indexOf(c)>=0,globe)}});
+  box.querySelectorAll('.dc').forEach(function(b){b.onclick=function(){dPick(b.dataset.cc)}});
+  var tabs=document.getElementById('dtabs');
+  tabs.innerHTML='<button type="button" data-t="local" aria-pressed="'+isLoc+'">'+DST.loc+'<small>'+DST.locS+'</small></button><button type="button" data-t="multi" aria-pressed="'+(!isLoc)+'">'+DST.reg+'<small>'+DST.regS+'</small></button>';
+  tabs.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+    if(b.dataset.t==='local'){if(ptype==='local')return;ptype='local';pickedCC=lastLocal||'FR'}
+    else{if(ptype!=='local')return;lastLocal=pickedCC;ptype='regional';pickedCC='EU';pickedReg='Multi-pays';dAll=false}
+    showAll=false;renderPlans()}});
+  var all=document.getElementById('dall');
+  all.hidden=!isLoc;all.setAttribute('aria-expanded',dAll?'true':'false');
+  all.innerHTML=(dAll?DST.less:DST.all)+' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(dAll?'M6 15l6-6 6 6':'M6 9l6 6 6-6')+'"/></svg>';
+  all.onclick=function(){dAll=!dAll;renderPlans();if(dAll){var t=document.getElementById('rtabs');if(t)t.scrollIntoView({behavior:'smooth',block:'nearest'})}};
+  var rt=document.getElementById('rtabs'),ch=document.getElementById('cchips');
+  if(!(isLoc&&dAll)){rt.hidden=true;ch.hidden=true}
+}
 function renderPlans(){
   if(!PLANS||!PLANS.length)return;
   var by={},regOf={},regCodes={};
@@ -758,7 +852,7 @@ function renderPlans(){
     box.hidden=open;b.setAttribute('aria-expanded',open?'false':'true');b.textContent=open?tx('pl_cshow'):tx('pl_chide');
   }});
   document.querySelectorAll('.buy').forEach(function(a){a.onclick=function(ev){buy(ev,a)}});
-  updateM();heroInit();
+  updateM();heroInit();renderDest();
 }
 var HSEL=-1,HSLIST=[];
 var HS={en:{ph:'Where are you traveling? e.g. France, Italy, Europe',from:'From ',none:'No destination found. Try another name.',eu:'Europe (34 countries)'},
@@ -829,9 +923,9 @@ function compatInit(){
   h+='<div id="cres" aria-live="polite"></div><p class="cfine">'+X.fine+'</p></div>';
   box.innerHTML=h;
   var res=document.getElementById('cres');
-  function show(cls,t,b,go){res.innerHTML='<div class="cres '+cls+'"><b></b><span></span></div>'+(go?'<a class="btn btn-main cgo" href="#ptype"></a>':'');
+  function show(cls,t,b,go){res.innerHTML='<div class="cres '+cls+'"><b></b><span></span></div>'+(go?'<a class="btn btn-main cgo" href="#dcards"></a>':'');
     res.querySelector('b').textContent=(cls==='y'?'✓ ':cls==='n'?'✗ ':'')+t;res.querySelector('span').textContent=b;
-    if(go){var a=res.querySelector('.cgo');a.textContent=X.go;a.onclick=function(e){e.preventDefault();var t=document.getElementById('ptype');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'})}}}
+    if(go){var a=res.querySelector('.cgo');a.textContent=X.go;a.onclick=function(e){e.preventDefault();var t=document.getElementById('dcards');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'})}}}
   if(CBRAND==='Other')show('c',X.ot,X.ob,false);
   else if(CMODEL!==''){var d=CDEV[CBRAND][+CMODEL];
     if(d[1]==='y')show('y',X.y(d[0]),X.yb+(CBRAND==='iPhone'?X.yi:''),true);

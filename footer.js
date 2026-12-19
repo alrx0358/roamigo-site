@@ -36,6 +36,7 @@
   function cname(cc, l) { try { return new Intl.DisplayNames([l], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
   function getLang() { var m = /^\/(fr|es|ar)(\/|$)/.exec(location.pathname); if (m) return m[1]; try { var v = localStorage.getItem('roamigo_lang'); return v === 'fr' || v === 'es' || v === 'ar' ? v : 'en'; } catch (e) { return 'en'; } }
 
+  var CRED = { en: 'Photo credits', fr: 'Crédits photo', es: 'Créditos de las fotos', ar: 'حقوق الصور' };
   function render(l) {
     l = (l === 'fr' || l === 'es' || l === 'ar') ? l : 'en';
     var t = T[l];
@@ -53,7 +54,7 @@
       '<div><h4>' + t.dest + '</h4><ul>' + dest + '<li><a class="more" href="/#plans">' + t.all + ' →</a></li></ul></div>' +
       '<div><h4>' + t.co + '</h4><ul><li><a href="/about.html">' + t.about + '</a></li><li><a href="/contact.html">' + t.contact + '</a></li><li><a href="/account.html">' + t.mine + '</a></li></ul></div>' +
       '<div><h4>' + t.sup + '</h4><ul><li><a href="/#faq">' + t.help + '</a></li><li><a href="/app/" data-rapp="1">' + t.app + '</a></li></ul></div>' +
-      '<div><h4>' + t.leg + '</h4><ul><li><a href="/terms.html">' + t.terms + '</a></li><li><a href="/privacy.html">' + t.priv + '</a></li><li><a href="/refund.html">' + t.refund + '</a></li><li><a href="/shipping.html">' + t.ship + '</a></li></ul></div>' +
+      '<div><h4>' + t.leg + '</h4><ul><li><a href="/terms.html">' + t.terms + '</a></li><li><a href="/privacy.html">' + t.priv + '</a></li><li><a href="/refund.html">' + t.refund + '</a></li><li><a href="/shipping.html">' + t.ship + '</a></li><li><a href="/photo-credits">' + CRED[l] + '</a></li></ul></div>' +
       '</div><div class="bot"><strong>' + LLC + '</strong><span>' + ADDR + '</span><a class="mail" href="mailto:' + MAIL + '">' + MAIL + '</a>' +
       '<span>© ' + new Date().getFullYear() + ' ' + LLC + '. ' + t.rights + '</span><a class="mail" id="rfck" href="#">' + esc(t.ck) + '</a></div></div>';
     var ck = document.getElementById('rfck');
