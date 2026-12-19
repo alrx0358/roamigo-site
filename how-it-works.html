@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works: install your travel eSIM · Roamigo</title>
 <meta name="description" content="How to buy, install and activate your Roamigo travel eSIM on iPhone, Samsung, Google Pixel and other Android phones, step by step.">
-<link rel="canonical" href="https://roamigo.travel/how-it-works.html">
+<link rel="canonical" href="https://roamigo.travel/how-it-works">
+<link rel="alternate" hreflang="en" href="https://roamigo.travel/how-it-works">
+<link rel="alternate" hreflang="fr" href="https://roamigo.travel/fr/comment-ca-marche">
+<link rel="alternate" hreflang="es" href="https://roamigo.travel/es/como-funciona">
+<link rel="alternate" hreflang="ar" href="https://roamigo.travel/ar/how-it-works">
+<link rel="alternate" hreflang="x-default" href="https://roamigo.travel/how-it-works">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230066FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300D4C8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%2210%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%28-3.75%20-7.5%29%20scale%281.25%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M10%2023V20A5%202%200%200%201%2020%2020V23%22/%3E%3Cpath%20d%3D%22M6%2023V18A9%204%200%200%201%2024%2018V23%22%20opacity%3D%22.75%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
@@ -64,8 +69,9 @@ html[dir=rtl] .lang,html[dir=rtl] .back{direction:ltr}
 .step h3{margin:10px 0 4px;font-size:1.05rem;color:#0A1A3F}
 .step p{margin:0;font-size:.95rem}
 .check{list-style:none;padding:0}
-.check li{position:relative;padding-left:30px}
-.check li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:99px;background:#E3FAF0;color:#0B8A5A;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;margin-top:.15em}
+.check li{position:relative;padding-inline-start:30px}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:22px;height:22px;border-radius:99px;background:#E3FAF0;color:#0B8A5A;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;margin-top:.15em}
+html[dir=rtl] ul:not(.check):not(.toc),html[dir=rtl] ol{padding-left:0;padding-right:1.3em}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border:2px solid #dfe7f3;border-radius:22px;width:fit-content;max-width:100%;margin:14px 0 6px}
 .tabs button{font:inherit;font-weight:700;font-size:.92rem;border:0;background:transparent;color:#17233f;padding:8px 16px;border-radius:99px;cursor:pointer}
 .tabs button[aria-selected=true]{background:#0A1A3F;color:#fff}
@@ -104,6 +110,7 @@ a.cta.alt{color:#0066FF}
 <body>
 <header><div class="bar">
 <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066FF"/><stop offset="1" stop-color="#00D4C8"/></linearGradient></defs><rect width="30" height="30" rx="10" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="2"><path d="M10 23V20A5 2 0 0 1 20 20V23"/><path d="M6 23V18A9 4 0 0 1 24 18V23" opacity=".75"/></g></svg>Roamigo</a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="es" aria-pressed="false">ES</button><button type="button" data-set="ar" aria-pressed="false">AR</button></div>
 <a class="back" href="/">Back to site</a>
 </div></header>
 <div class="hero"><div>
@@ -232,12 +239,7 @@ a.cta.alt{color:#0066FF}
 <h2 id="trouble">Troubleshooting</h2>
 <details>
 <summary>I have no internet after landing</summary>
-<ul>
-<li>Check that <b>Data Roaming</b> is on for the Roamigo line, and that Roamigo is selected for mobile data.</li>
-<li>Turn airplane mode on for 10 seconds, then off again.</li>
-<li>Restart your phone.</li>
-<li>Still nothing? Turn off automatic network selection and choose another network from the list.</li>
-</ul>
+<ul><li>Check that <b>Data Roaming</b> is on for the Roamigo line, and that Roamigo is selected for mobile data.</li><li>Turn airplane mode on for 10 seconds, then off again.</li><li>Restart your phone.</li><li>Still nothing? Turn off automatic network selection and choose another network from the list.</li></ul>
 </details>
 <details>
 <summary>The QR code won't scan</summary>
@@ -271,13 +273,15 @@ a.cta.alt{color:#0066FF}
   });
   var ua=navigator.userAgent||'';
   if(/Android/i.test(ua))show(document.getElementById(/SM-|Samsung/i.test(ua)?'tab-sam':/Pixel/i.test(ua)?'tab-pix':'tab-oth'));
-  /* Page en anglais uniquement pour l'instant : pied de page en anglais. */
-  function en(){if(window.renderRoamigoFooter)window.renderRoamigoFooter('en')}
-  en();window.addEventListener('load',en);
+  /* Changement de langue : ouvre la même page dans l'autre langue. */
+  var ALT={"en":"/how-it-works","fr":"/fr/comment-ca-marche","es":"/es/como-funciona","ar":"/ar/how-it-works"};
+  [].forEach.call(document.querySelectorAll('.lang [data-set]'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-set');if(l==='en')return;try{localStorage.setItem('roamigo_lang',l)}catch(e){}location.href=ALT[l]})});
+  function ft(){if(window.renderRoamigoFooter)window.renderRoamigoFooter('en')}
+  ft();window.addEventListener('load',ft);
 })();
 </script>
 <script>
-/* Vérificateur de compatibilité eSIM : même liste de modèles et mêmes textes (anglais) que sur la page d'accueil. */
+/* Vérificateur de compatibilité eSIM : même liste de modèles et mêmes textes que sur la page d'accueil. */
 (function(){
 var CDEV={
  iPhone:[['iPhone 17 Pro Max','y'],['iPhone 17 Pro','y'],['iPhone Air','y'],['iPhone 17','y'],['iPhone 16e','y'],['iPhone 16 Pro Max','y'],['iPhone 16 Pro','y'],['iPhone 16 Plus','y'],['iPhone 16','y'],['iPhone 15 Pro Max','y'],['iPhone 15 Pro','y'],['iPhone 15 Plus','y'],['iPhone 15','y'],['iPhone 14 Pro Max','y'],['iPhone 14 Pro','y'],['iPhone 14 Plus','y'],['iPhone 14','y'],['iPhone 13 Pro Max','y'],['iPhone 13 Pro','y'],['iPhone 13','y'],['iPhone 13 mini','y'],['iPhone SE (2022)','y'],['iPhone 12 Pro Max','y'],['iPhone 12 Pro','y'],['iPhone 12','y'],['iPhone 12 mini','y'],['iPhone SE (2020)','y'],['iPhone 11 Pro Max','y'],['iPhone 11 Pro','y'],['iPhone 11','y'],['iPhone XR','y'],['iPhone XS Max','y'],['iPhone XS','y'],['iPhone X','n'],['iPhone 8 Plus','n'],['iPhone 8','n'],['iPhone 7 Plus','n'],['iPhone 7','n'],['iPhone 6s Plus','n'],['iPhone 6s','n'],['iPhone SE (2016)','n']],
@@ -319,5 +323,6 @@ compatInit();
 })();
 </script>
 <script src="/footer.js"></script>
+<script src="/lang.js" defer></script>
 </body>
 </html>
