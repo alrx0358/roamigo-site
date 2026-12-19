@@ -386,15 +386,31 @@ html[dir=rtl] dialog .x,html[dir=rtl] .x{right:auto;left:14px}
 html[dir=rtl] dialog h2{padding-inline-end:0;padding-inline-start:40px}
 
 </style>
+<style>
+/* Menu mobile : bouton ☰ qui ouvre les liens de navigation (How it works, Plans, Destinations, FAQ) sur les écrans de 900px ou moins. */
+.mnb{display:none;width:40px;height:40px;flex:0 0 40px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;align-items:center;justify-content:center;padding:0}
+.mnb svg{width:22px;height:22px}
+.mnb .ix,.mnb[aria-expanded=true] .ib{display:none}.mnb[aria-expanded=true] .ix{display:block}
+.mnb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){
+  .mnb{display:inline-flex}
+  #hd nav.main{display:none;position:absolute;top:70px;left:12px;right:12px;flex-direction:column;gap:2px;background:#0A1A3F;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  #hd.mopen nav.main{display:flex}
+  #hd nav.main a{color:#fff;font-size:1.05rem;font-weight:700;padding:14px 16px;border-radius:12px}
+  #hd nav.main a:hover,#hd nav.main a:active{background:rgba(255,255,255,.1)}
+}
+@media(max-width:480px){#hs{display:none}.mnb{width:36px;height:36px;flex-basis:36px}}
+</style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
   <a class="logo" href="#top"><i></i>Roamigo</a>
-  <nav class="main"><a href="#how" data-i="n1">كيف تعمل</a><a href="#plans" data-i="n4">الباقات</a><a href="#dest" data-i="n2">الوجهات</a><a href="#faq" data-i="n3">الأسئلة</a></nav>
+  <nav class="main" id="mnav"><a href="#how" data-i="n1">كيف تعمل</a><a href="#plans" data-i="n4">الباقات</a><a href="#dest" data-i="n2">الوجهات</a><a href="#faq" data-i="n3">الأسئلة</a></nav>
   <div class="lang" role="group" aria-label="اللغة"><button data-l="en" aria-pressed="false">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button><button data-l="ar" aria-pressed="true">AR</button></div>
   <a class="btn btn-ghost btn-sm" id="hl" href="/account.html" data-i="hl_in">تسجيل الدخول</a>
   <a class="btn btn-white btn-sm" id="hs" href="/ar/?signup=1" data-i="hs_up">إنشاء حساب</a>
   <a class="btn btn-main btn-sm" href="/app/" data-i="open_s">فتح التطبيق</a>
+  <button type="button" class="mnb" id="mnb" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><svg class="ib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></header>
 
 <main id="top">
@@ -1149,5 +1165,15 @@ try{localStorage.setItem('roamigo_lang',lang)}catch(e){}
 </script>
 <script src="/footer.js"></script>
 <script src="/lang.js" defer></script>
+<script>
+/* Menu mobile : ouverture / fermeture (clic sur un lien, en dehors du menu, ou touche Échap). */
+(function(){var hd=document.getElementById("hd"),b=document.getElementById("mnb");if(!hd||!b)return;
+function set(o){hd.classList.toggle("mopen",o);b.setAttribute("aria-expanded",o?"true":"false")}
+b.addEventListener("click",function(e){e.stopPropagation();set(!hd.classList.contains("mopen"))});
+[].forEach.call(hd.querySelectorAll("nav.main a"),function(a){a.addEventListener("click",function(){set(false)})});
+document.addEventListener("click",function(e){if(!hd.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&hd.classList.contains("mopen")){set(false);b.focus()}});
+window.addEventListener("resize",function(){if(window.innerWidth>900)set(false)});})();
+</script>
 </body>
 </html>
