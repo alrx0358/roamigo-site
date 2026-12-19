@@ -6,11 +6,9 @@
   if (Date.now() >= END) return;
   var RED = '#D7373B';
   var CSS =
-    '.rmg-hat{position:absolute;top:-40px;left:-14px;width:84px;height:76px;transform:rotate(-16deg);pointer-events:none;z-index:4}' +
-    '.rmg-off{position:absolute;top:12px;right:12px;background:' + RED + ';color:#fff;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:8px;z-index:3}' +
-    '.pcard.rmg{padding-top:34px}.pcard.rmg .tag{left:auto;right:20px}' +
-    '.pgrid.rmg-g{padding-top:26px}' +
-    '.rmg-was{color:#8892a8;font-weight:500;font-size:.62em;text-decoration:line-through;margin-right:8px}' +
+        '.rmg-off{position:absolute;top:12px;right:12px;background:' + RED + ';color:#fff;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:8px;z-index:3}' +
+    '.pcard.rmg{padding-top:34px}' +
+        '.rmg-was{color:#8892a8;font-weight:500;font-size:.62em;text-decoration:line-through;margin-right:8px}' +
     '.pcard .pr .rmg-was{font-size:.6em}' +
     '.rmg-line{display:flex;align-items:center;gap:8px;margin:14px 0 6px;color:' + RED + ';font-weight:700;font-size:.98rem}' +
     '.rmg-line svg{width:30px;height:27px;flex:none}' +
@@ -54,7 +52,7 @@
       var v = num(pr.textContent); if (isNaN(v)) return;
       c.classList.add('rmg');
       pr.innerHTML = '<s class="rmg-was">' + money(v * 2) + '</s><span>' + money(v) + '</span>';
-      c.insertAdjacentHTML('afterbegin', '<span class="rmg-hat">' + HAT + '</span><span class="rmg-off">' + off() + '</span>');
+      c.insertAdjacentHTML('afterbegin', '<span class="rmg-off">' + off() + '</span>');
     });
     document.querySelectorAll('.pgrid:not(.rmg-g)').forEach(function (g) { g.classList.add('rmg-g'); lineBefore(g); });
     document.querySelectorAll('table.pt td.pr').forEach(function (td) {
