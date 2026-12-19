@@ -193,8 +193,9 @@ h2{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;max-width:17ch}
 .rtabs button:hover{background:var(--sand)}
 .rtabs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .rtabs button small{font-weight:600;font-size:.76rem;opacity:.65}
-.cchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
 .cchips .more{border-style:dashed;color:var(--blue)}
+.cchips button .cflag{width:20px;height:15px;border-radius:2px;vertical-align:-2px;margin-inline-end:8px;box-shadow:0 0 0 1px rgba(10,26,63,.15)}
 .cchips button{font:inherit;font-weight:700;font-size:.95rem;border:2px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:99px;cursor:pointer;transition:all .2s}
 .cchips button:hover{border-color:var(--blue)}
 .cchips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -321,7 +322,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .mcard b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.45rem;font-weight:800}.mcard small{opacity:.85}
 .mcard em{font-style:normal;margin-top:10px;font-weight:700}.mcard u{text-decoration:none;font-size:1.25rem}
 .mnew{position:absolute;top:12px;right:12px;background:linear-gradient(90deg,var(--orange),var(--coral));font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px}
-.europe{background-color:#0066FF;background-image:linear-gradient(135deg,#0A1A3F,#0066FF 55%,#00D4C8)}
+.europe{background-color:#2a3b6b;background-image:url(/img/europe.jpg)}
 .seo{padding:70px 0 10px}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;margin-top:26px}
 .dgrid h3{font-size:1.05rem;margin-bottom:10px}.dgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.dgrid a{text-decoration:none;color:var(--ink)}.dgrid a:hover{color:var(--blue)}
 .dall{margin:22px 0 0}.dall a{color:var(--blue);font-weight:700;text-decoration:none}
@@ -444,7 +445,106 @@ html[dir=rtl] .dgo svg{transform:scaleX(-1)}
   .dgo{flex-basis:34px;width:34px;height:34px}
 }
 </style>
+<style>
+.pcard .pdest{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--navy);margin:0 0 14px;line-height:1.25}
+.pcard.rmg .pdest{margin-top:8px}
+.pcard .dy .dst{display:block;font-size:.82rem;margin-top:2px}
+.pcard .pdest img{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none}
+.pcard .pdest img.pflag{height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(10,26,63,.12)}
+.pcard .ppg{color:var(--muted);font-size:.85rem;margin-top:2px}
+.pcard .pdel{color:var(--muted);font-size:.78rem;text-align:center;margin-top:10px;line-height:1.35}
+.pcard .pdel:before{content:"\26A1\FE0E";margin-inline-end:4px;color:var(--orange,#ff7a1a)}
+</style>
+<style>
+.help{margin:34px 0 4px}
+.help .hk{margin:0;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#0057d9}
+.help .hh{margin:6px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.12}
+.help .hs{margin:8px 0 0;color:var(--muted);font-size:1.02rem}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px;align-items:start}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+.hcard{background:#fff;border:2px solid var(--line);border-radius:26px;padding:16px;min-width:0}
+.hcard h3{margin:20px 6px 0;font-size:1.25rem}.hcard>p{margin:8px 6px 0;color:var(--muted);line-height:1.55}
+.hcard .btn{margin:16px 6px 6px;padding:12px 22px;font-size:.98rem}
+.hcard .hgo{background:var(--blue);color:#fff}.hcard .hgo:hover{background:#0050cc}
+.hcard .hgo2{background:#fff;color:var(--ink);border:2px solid var(--line)}.hcard .hgo2:hover{border-color:var(--blue)}
+.hpan{background:#F2F8FF;border-radius:18px;padding:18px 20px}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hlab{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4b5873}
+.hchg{font-size:.88rem;font-weight:700;color:var(--blue)}
+.hdest{font-weight:800;font-size:1.15rem;margin-top:4px}
+#hdl{font-size:1.05rem}
+#hdays{width:100%;margin:10px 0 0;accent-color:var(--blue);height:28px}
+.hprof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hprof button{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;border-radius:14px;padding:9px 6px;border:2px solid var(--line);background:#fff;color:var(--ink);line-height:1.2}
+.hprof button small{display:block;font-weight:500;font-size:.74rem;margin-top:3px;color:var(--muted)}
+.hprof button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.hprof button[aria-pressed=true] small{color:#d5def0}
+.hres{border-top:1.5px dashed #c9d6ea;margin-top:16px;padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:#4b5873}
+.hres small{display:block;font-size:.82rem;margin-top:2px}
+.hpill{background:#dcebff;color:var(--navy);border-radius:14px;padding:8px 14px;text-align:end}
+.hpill b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem}.hpill small{font-weight:700;color:var(--navy)}
+.hwarn{margin:10px 0 0;font-size:.85rem;color:#8a4b00;background:#fff4dc;border-radius:10px;padding:8px 10px}
+.hsrch{position:relative;margin-top:10px;color:#4b5873}.hsrch svg{position:absolute;inset-inline-start:15px;top:15px}
+#cq{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;padding-inline-start:44px}
+#cq:focus{outline:3px solid rgba(0,102,255,.25);border-color:var(--blue)}
+.hlist{border-top:1.5px dashed #c9d6ea;margin-top:14px;padding-top:6px}
+.hpop{margin:8px 0 2px;font-size:.88rem;color:var(--muted)}
+.hhit{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:start;background:none;border:0;border-bottom:1px solid #e3eaf5;padding:10px 4px;cursor:pointer;color:var(--ink)}
+.hhit span{flex:1 1 auto;font-weight:700}.hhit:hover span,.hhit[aria-pressed=true] span{color:var(--blue)}
+.hb{font-style:normal;font-size:.8rem;font-weight:700;white-space:nowrap;border-radius:99px;padding:5px 11px}
+.hb.y{color:#0b6e4f;background:#e3f7ee}.hb.n{color:#b3261e;background:#fdecea}.hb.c{color:#8a4b00;background:#fff4dc}
+.hnone{margin:10px 0 2px;font-size:.9rem;color:#4b5873;line-height:1.5}
+#cres .cres{margin-top:12px}
+.hfine{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+.pcard.hl{border-color:var(--blue);box-shadow:0 0 0 5px rgba(0,102,255,.28);transition:box-shadow .3s}
+</style>
+<style>
+.tstrip{margin:30px 0 0;border:2px solid var(--line);border-radius:22px;background:#fff;padding:20px 24px;display:flex;flex-direction:column;gap:18px}
+.tstrip .tpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:0;padding:0;list-style:none}
+@media(max-width:760px){.tstrip .tpts{grid-template-columns:1fr}}
+.tstrip .tpts li{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.tstrip .tpts svg{flex:none;color:var(--blue);margin-top:1px}
+.tstrip .tpts b{display:block;font-size:.95rem}.tstrip .tpts span{display:block;font-size:.84rem;color:var(--muted);line-height:1.4}
+.tstrip .tacc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-top:1px solid var(--line);padding-top:16px}
+.tstrip .tacc p{margin:0;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4b5873}
+.paylogos{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.paylogos li{width:48px;height:32px;box-sizing:border-box;border:1px solid #dfe5ef;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;padding:4px 6px}
+.paylogos img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+</style>
+<style>
+.final .stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px auto 0;padding:0;list-style:none;position:relative}
+.final .stores li{display:flex;align-items:center;gap:10px;background:rgba(10,26,63,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 16px 8px 12px;text-align:start;cursor:default}
+.final .stores small{display:block;font-size:.72rem;opacity:.85;line-height:1.1}.final .stores b{display:block;font-size:1.05rem;line-height:1.2}
+</style>
+<style>
+#mnav a[data-i="n2"]::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline-start:8px;vertical-align:3px;transition:transform .2s}
+#mnav a[data-i="n2"][aria-expanded=true]::after{transform:rotate(225deg);vertical-align:-1px}
+#mega{position:absolute;top:70px;left:0;right:0;background:#fff;color:var(--ink);box-shadow:0 24px 50px rgba(10,26,63,.18);border-top:1px solid var(--line);max-height:calc(100vh - 70px);overflow:auto;z-index:30}
+#mega .mgw{max-width:1160px;margin:0 auto;padding:22px 20px 26px}
+.mgtop{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mgs{position:relative;flex:1 1 320px;color:#4b5873}.mgs svg{position:absolute;inset-inline-start:16px;top:16px}
+#mgq{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;color:var(--ink);background:#F2F6FC;border:2px solid transparent;border-radius:14px;padding:13px 16px;padding-inline-start:46px}
+#mgq:focus{outline:0;border-color:var(--blue);background:#fff}
+#mgw{list-style:none;margin:0;padding:0}
+.mgx{font:inherit;font-size:1.6rem;line-height:1;width:44px;height:44px;border-radius:50%;border:0;background:#F2F6FC;color:var(--ink);cursor:pointer}
+#mgcols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 20px;margin-top:20px}
+@media(max-width:1100px){#mgcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#mgcols{grid-template-columns:repeat(2,minmax(0,1fr))}#mega .mgw{padding:16px 14px 22px}}
+.mgcol h4{margin:6px 0 6px;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4b5873}
+.mgcol ul,#mgres ul{list-style:none;margin:0;padding:0}
+#mgres ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 20px;margin-top:16px}
+.mgi{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:.95rem;text-align:start;color:var(--ink);background:none;border:0;border-radius:10px;padding:8px 8px;cursor:pointer;min-height:40px}
+.mgi:hover,.mgi:focus-visible{background:#F2F6FC;color:var(--blue)}
+.mgi span{min-width:0}.mgi small{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
+.mgi.mgr,.mgi.mgworld{font-weight:700}
+.mgcol .mgi.mgr{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.mgf{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(10,26,63,.12)}
+.mgg{display:inline-flex;width:20px;height:20px;flex:none;color:var(--blue)}
+.mgall{font:inherit;font-size:.86rem;font-weight:700;color:var(--blue);background:none;border:0;padding:8px;cursor:pointer;text-align:start}
+.mgmsg{margin:18px 4px;color:var(--muted)}
+</style>
 </head>
+
+
 <body>
 <header id="hd"><div class="wrap bar">
   <a class="logo" href="#top"><i></i>Roamigo</a>
@@ -516,7 +616,8 @@ html[dir=rtl] .dgo svg{transform:scaleX(-1)}
   <p class="pnote" data-i="pl_note">شراء لمرة واحدة. تبدأ باقتك عند أول اتصال في وجهتك. الأسعار بالريال السعودي تقريبية (1 دولار = 3.75 ريال)، ويُخصم المبلغ من بطاقتك بالدولار الأمريكي (USD).</p>
   <p class="who" id="who" hidden></p>
   <p class="who" id="perr" style="color:#c0123f" role="alert"></p>
-  <div class="cchk" id="cchk"></div>
+  <div class="tstrip"><ul class="tpts"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>دفع آمن</b><span>دفع مشفّر عبر Stripe وPayPal. لا نرى رقم بطاقتك أبدًا.</span></div></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>تسليم فوري</b><span>يصلك رمز QR عبر البريد الإلكتروني خلال ثوانٍ.</span></div></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div><b>دعم حقيقي</b><span>شخص حقيقي يرد على بريدك الإلكتروني.</span></div></li></ul><div class="tacc"><p>نقبل</p><ul class="paylogos"><li><img src="/img/pay/visa.svg" alt="Visa" title="Visa" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/mastercard.svg" alt="Mastercard" title="Mastercard" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/amex.svg" alt="American Express" title="American Express" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/discover.svg" alt="Discover" title="Discover" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/diners.svg" alt="Diners Club" title="Diners Club" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/jcb.svg" alt="JCB" title="JCB" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/unionpay.svg" alt="UnionPay" title="UnionPay" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/apple-pay.svg" alt="Apple Pay" title="Apple Pay" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/google-pay.svg" alt="Google Pay" title="Google Pay" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/paypal.svg" alt="PayPal" title="PayPal" width="34" height="22" loading="lazy"></li><li><img src="/img/pay/cashapp.svg" alt="Cash App Pay" title="Cash App Pay" width="34" height="22" loading="lazy"></li></ul></div></div>
+  <div class="help" id="help"><p class="hk"></p><h3 class="hh"></h3><p class="hs"></p><div class="hgrid"><article class="hcard" id="calc"></article><article class="hcard cchk2" id="cchk"></article></div></div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -599,7 +700,8 @@ html[dir=rtl] .dgo svg{transform:scaleX(-1)}
 <section class="final"><div class="rings"><i></i><i></i><i></i></div><div class="wrap">
   <h2 data-i="fin">رحلتك القادمة تبدأ عبر الإنترنت.</h2>
   <p data-i="finp">احصل على eSIM في دقيقة واحدة واهبط وبياناتك تعمل.</p>
-  <a class="btn" href="/app/" data-i="open2">احصل على eSIM</a>
+  <a class="btn" href="#plans" data-i="open2">احصل على eSIM</a>
+  <ul class="stores" aria-label="تطبيق Roamigo قادم قريبًا"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>قريبًا على</small><b>App Store</b></span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>قريبًا على</small><b>Google Play</b></span></li></ul>
 </div></section>
 
 <dialog class="auth paydlg" id="payd" aria-labelledby="payt">
@@ -794,10 +896,14 @@ function renderDest(){
   var all=document.getElementById('dall');
   all.hidden=!isLoc;all.setAttribute('aria-expanded',dAll?'true':'false');
   all.innerHTML=(dAll?DST.less:DST.all)+' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(dAll?'M6 15l6-6 6 6':'M6 9l6 6 6-6')+'"/></svg>';
-  all.onclick=function(){dAll=!dAll;renderPlans();if(dAll){var t=document.getElementById('rtabs');if(t)t.scrollIntoView({behavior:'smooth',block:'nearest'})}};
+  all.onclick=function(){dAll=!dAll;renderPlans();if(dAll){var t=document.getElementById('rtabs');if(t){var hd=document.querySelector('header'),y=t.getBoundingClientRect().top+pageYOffset-((hd?hd.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}}};
   var rt=document.getElementById('rtabs'),ch=document.getElementById('cchips');
   if(!(isLoc&&dAll)){rt.hidden=true;ch.hidden=true}
 }
+var PCX={en:{d:'eSIM ',a:'Starts on arrival',e:'Instant QR code by email'},fr:{d:'eSIM ',a:'Démarre à l\u2019arrivée',e:'QR code instantané par e-mail'},es:{d:'eSIM ',a:'Empieza al llegar',e:'Código QR al instante por correo'},ar:{d:'eSIM ',a:'تبدأ عند الوصول',e:'رمز QR فوري عبر البريد الإلكتروني'}}[lang]||null;
+function ppg(p){var g=p.dataGb;if(!g)return '';
+  if(lang==='ar'){var s=parseFloat(sar(p.priceUsd*SAR));return (s/g).toFixed(2)+' ر.س / GB'}
+  var v=p.priceUsd/g;return lang==='fr'?v.toFixed(2).replace('.',',')+' $ / Go':'$'+v.toFixed(2)+' / GB'}
 function renderPlans(){
   if(!PLANS||!PLANS.length)return;
   var by={},regOf={},regCodes={};
@@ -826,7 +932,7 @@ function renderPlans(){
   var vis=codes;
   if(!showAll&&codes.length>CAP){vis=codes.slice(0,CAP);if(vis.indexOf(pickedCC)<0)vis.push(pickedCC)}
   var ch=$('#cchips');ch.innerHTML='';
-  vis.forEach(function(cc){var b=document.createElement('button');b.textContent=cname(cc,by[cc][0].country);b.setAttribute('aria-pressed',cc===pickedCC);b.onclick=function(){pickedCC=cc;renderPlans()};ch.appendChild(b)});
+  vis.forEach(function(cc){var b=document.createElement('button');b.textContent=cname(cc,by[cc][0].country);if(cc.length===2){var fi=document.createElement('img');fi.className='cflag';fi.src='/img/flags/'+cc.toLowerCase()+'.png';fi.alt='';fi.width=20;fi.height=15;fi.loading='lazy';fi.onerror=function(){fi.remove()};b.insertBefore(fi,b.firstChild)}b.setAttribute('aria-pressed',cc===pickedCC);b.onclick=function(){pickedCC=cc;renderPlans();dScroll()};ch.appendChild(b)});
   if(codes.length>vis.length||(showAll&&codes.length>CAP)){var m=document.createElement('button');m.className='more';
     m.textContent=showAll?L3('Show less','Voir moins','Ver menos','عرض أقل'):(L3('Show all ','Voir les ','Ver los ','عرض كل ')+codes.length+L3(' countries',' pays',' países',' دولة'));
     m.onclick=function(){showAll=!showAll;renderPlans()};ch.appendChild(m)}
@@ -837,9 +943,9 @@ function renderPlans(){
     var day=lang==='ar'?dayw(p.validityDays):L3(p.validityDays===1?'day':'days',p.validityDays===1?'jour':'jours',p.validityDays===1?'día':'días');
     var u=lang==='fr'?'Go':'GB';
     h+='<div class="pcard'+(i===pop?' pop':'')+'">'+(i===pop?'<span class="tag">'+tx('pl_pop')+'</span>':'')+
-      '<div class="gb">'+p.dataGb+'<small>'+u+'</small></div><div class="dy">'+p.validityDays+' '+day+'</div>'+(p.multi?'<div class="one">'+oneEsim(p)+'</div>':'')+
+      '<div class="pdest">'+(p.countryCode.length===2?'<img class="pflag" src="/img/flags/'+p.countryCode.toLowerCase()+'.png" alt="" width="24" height="18" loading="lazy" onerror="this.remove()">':'<img src="'+dSrc(p.countryCode)+'" alt="" width="24" height="24" loading="lazy" onerror="this.remove()">')+'<span>'+PCX.d+dEsc(cname(p.countryCode,p.country))+'</span></div>'+'<div class="gb">'+p.dataGb+'<small>'+u+'</small></div><div class="dy">'+p.validityDays+' '+day+'<span class="dst">'+PCX.a+'</span></div>'+(p.multi?'<div class="one">'+oneEsim(p)+'</div>':'')+
       '<div class="pr">'+M(p.priceUsd)+'</div>'+(lang==='ar'?'<div class="usd">≈ $'+p.priceUsd.toFixed(2)+' USD</div>':'')+
-      '<a class="btn buy" data-plan="'+p.id+'" href="/app/?country='+encodeURIComponent(p.countryCode)+'&plan='+encodeURIComponent(p.id)+'">'+tx('pl_buy')+'</a>'+
+      '<div class="ppg">'+ppg(p)+'</div>'+'<a class="btn buy" data-plan="'+p.id+'" href="/app/?country='+encodeURIComponent(p.countryCode)+'&plan='+encodeURIComponent(p.id)+'">'+tx('pl_buy')+'</a>'+'<div class="pdel">'+PCX.e+'</div>'+
       (p.multi&&p.countries&&p.countries.length?'<button type="button" class="ctog" data-k="'+i+'" aria-expanded="false">'+tx('pl_cshow')+'</button><div class="clist" hidden></div>':'')+'</div>';
   });
   $('#pbody').innerHTML=(pickedReg==='Multi-pays'?'<p class="pnote">'+tx('pl_multi')+'</p>':'')+'<div class="pgrid">'+h+'</div>';
@@ -852,7 +958,7 @@ function renderPlans(){
     box.hidden=open;b.setAttribute('aria-expanded',open?'false':'true');b.textContent=open?tx('pl_cshow'):tx('pl_chide');
   }});
   document.querySelectorAll('.buy').forEach(function(a){a.onclick=function(ev){buy(ev,a)}});
-  updateM();heroInit();renderDest();
+  updateM();heroInit();renderDest();renderHelp();if(!document.getElementById('mega').hidden)megaBuild();
 }
 var HSEL=-1,HSLIST=[];
 var HS={en:{ph:'Where are you traveling? e.g. France, Italy, Europe',from:'From ',none:'No destination found. Try another name.',eu:'Europe (34 countries)'},
@@ -910,31 +1016,156 @@ var CTX={
   ob:'Avant d’acheter : vérifiez que votre téléphone est compatible eSIM et n’est pas bloqué sur un opérateur. Cherchez « Ajouter une eSIM » dans Réglages › SIM ou Données mobiles. Un doute ? Composez *#06# : si un numéro EID s’affiche, votre téléphone est compatible eSIM.',ot:'Vérifiez votre téléphone',
   go:'Voir les forfaits',fine:'Vous ne trouvez pas votre modèle ? Cherchez « Ajouter une eSIM » dans Réglages › SIM ou Données mobiles.',sr:'Vérifier mon téléphone'}
 };
-var CBRAND='iPhone',CMODEL='';
-function compatInit(){
-  var box=document.getElementById('cchk');if(!box)return;var X=CTX[LK()];
-  var tabs=['iPhone','Samsung','Pixel','Other'],lab={iPhone:'iPhone',Samsung:'Samsung',Pixel:'Google Pixel',Other:X.other};
-  box.className='cchk'+(CBRAND==='Other'?' two':'');
-  var h='<div class="cl"><h3>📱 '+X.h+'</h3><p class="cs">'+X.s+'</p><div class="ctabs" role="group" aria-label="العلامة">';
-  tabs.forEach(function(t){h+='<button type="button" data-b="'+t+'" aria-pressed="'+(t===CBRAND)+'">'+lab[t]+'</button>'});
-  h+='</div></div><div class="cr">';
-  if(CBRAND!=='Other'){h+='<select id="cmod" aria-label="'+X.sr+'"><option value="">'+X.ph+'</option>';
-    CDEV[CBRAND].forEach(function(d,i){h+='<option value="'+i+'"'+(String(i)===CMODEL?' selected':'')+'>'+d[0]+'</option>'});h+='</select>'}
-  h+='<div id="cres" aria-live="polite"></div><p class="cfine">'+X.fine+'</p></div>';
-  box.innerHTML=h;
-  var res=document.getElementById('cres');
-  function show(cls,t,b,go){res.innerHTML='<div class="cres '+cls+'"><b></b><span></span></div>'+(go?'<a class="btn btn-main cgo" href="#dcards"></a>':'');
-    res.querySelector('b').textContent=(cls==='y'?'✓ ':cls==='n'?'✗ ':'')+t;res.querySelector('span').textContent=b;
-    if(go){var a=res.querySelector('.cgo');a.textContent=X.go;a.onclick=function(e){e.preventDefault();var t=document.getElementById('dcards');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'})}}}
-  if(CBRAND==='Other')show('c',X.ot,X.ob,false);
-  else if(CMODEL!==''){var d=CDEV[CBRAND][+CMODEL];
-    if(d[1]==='y')show('y',X.y(d[0]),X.yb+(CBRAND==='iPhone'?X.yi:''),true);
-    else if(d[1]==='n')show('n',X.n(d[0]),X.nb[CBRAND],false);
-    else show('c',X.c(d[0]),X.cb,false);
-    try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'phone_check',brand:CBRAND,result:d[1]})}catch(e){}}
-  box.querySelectorAll('.ctabs button').forEach(function(b){b.onclick=function(){CBRAND=b.dataset.b;CMODEL='';compatInit()}});
-  var sel=document.getElementById('cmod');if(sel)sel.onchange=function(){CMODEL=sel.value;compatInit();var s2=document.getElementById('cmod');if(s2)s2.focus()};
+var HLP={
+ en:{k:'Before you buy',t:'Not sure which plan?',s:'Two quick checks: how much data you need, and whether your phone can use an eSIM.',
+  dest:'Destination',chg:'Change',len:'Trip length',use:'How you use your phone',
+  prof:[['Light','Maps, messages'],['Moderate','+ social, photos'],['Heavy','Video, hotspot']],
+  rec:'Recommended plan',need:function(g,r){return '≈ <bdi>'+g+' GB</bdi> needed (<bdi>'+r+' GB</bdi>/day)'},
+  warn:function(n){return 'That is more than our largest '+n+' plan. Take the biggest one and use Wi-Fi when you can, or buy a second plan later.'},
+  h1:'How much data do I need?',p1:'Pick your trip length and how you use your phone. We suggest the plan for your destination that covers it, with enough days.',b1:'See this plan',
+  lab:'Your phone model',ph:'e.g. iPhone 16, Galaxy S24, Pixel 8',pop:'Popular searches:',by:'eSIM compatible',bn:'Not compatible',bc:'Depends on version',
+  none:'Not in our list. To check yourself: look for “Add eSIM” in Settings › SIM or Mobile data, or dial *#06#. If an EID number appears, your phone supports eSIM.',
+  unl:'Your phone must also be unlocked (not tied to one carrier).',h2:'Is my phone eSIM compatible?',p2:'Type your model to check in seconds. Most iPhone, Samsung and Google Pixel phones since 2019 are compatible.',b2:'How to install an eSIM',u2:'/how-it-works'},
+ fr:{k:'Avant d’acheter',t:'Quel forfait choisir ?',s:'Deux vérifications rapides : la quantité de données dont vous avez besoin, et si votre téléphone accepte l’eSIM.',
+  dest:'Destination',chg:'Changer',len:'Durée du séjour',use:'Votre utilisation',
+  prof:[['Légère','Cartes, messages'],['Modérée','+ réseaux, photos'],['Intensive','Vidéo, partage']],
+  rec:'Forfait conseillé',need:function(g,r){return '≈ <bdi>'+g+' Go</bdi> nécessaires (<bdi>'+r+' Go</bdi>/jour)'},
+  warn:function(n){return 'C’est plus que notre plus grand forfait '+n+'. Prenez le plus grand et utilisez le Wi-Fi quand c’est possible, ou achetez un second forfait plus tard.'},
+  h1:'De combien de Go ai-je besoin ?',p1:'Choisissez la durée de votre séjour et votre utilisation. Nous vous conseillons le forfait de votre destination qui couvre vos besoins, avec assez de jours.',b1:'Voir ce forfait',
+  lab:'Modèle de votre téléphone',ph:'ex. iPhone 16, Galaxy S24, Pixel 8',pop:'Recherches fréquentes :',by:'Compatible eSIM',bn:'Non compatible',bc:'Selon la version',
+  none:'Pas dans notre liste. Pour vérifier : cherchez « Ajouter une eSIM » dans Réglages › SIM ou Données mobiles, ou composez *#06#. Si un numéro EID s’affiche, votre téléphone est compatible eSIM.',
+  unl:'Votre téléphone doit aussi être débloqué (non lié à un opérateur).',h2:'Mon téléphone est-il compatible eSIM ?',p2:'Tapez votre modèle pour vérifier en quelques secondes. La plupart des iPhone, Samsung et Google Pixel depuis 2019 sont compatibles.',b2:'Comment installer une eSIM',u2:'/fr/comment-ca-marche'},
+ es:{k:'Antes de comprar',t:'¿No sabes qué plan elegir?',s:'Dos comprobaciones rápidas: cuántos datos necesitas y si tu teléfono admite eSIM.',
+  dest:'Destino',chg:'Cambiar',len:'Duración del viaje',use:'Cómo usas tu teléfono',
+  prof:[['Ligero','Mapas, mensajes'],['Moderado','+ redes, fotos'],['Intenso','Vídeo, compartir datos']],
+  rec:'Plan recomendado',need:function(g,r){return '≈ <bdi>'+g+' GB</bdi> necesarios (<bdi>'+r+' GB</bdi>/día)'},
+  warn:function(n){return 'Es más que nuestro plan más grande para '+n+'. Elige el más grande y usa wifi cuando puedas, o compra un segundo plan más adelante.'},
+  h1:'¿Cuántos GB necesito?',p1:'Elige la duración del viaje y cómo usas el teléfono. Te sugerimos el plan de tu destino que lo cubre, con días suficientes.',b1:'Ver este plan',
+  lab:'Modelo de tu teléfono',ph:'p. ej. iPhone 16, Galaxy S24, Pixel 8',pop:'Búsquedas frecuentes:',by:'Compatible con eSIM',bn:'No compatible',bc:'Depende de la versión',
+  none:'No está en nuestra lista. Para comprobarlo: busca «Añadir eSIM» en Ajustes › SIM o Datos móviles, o marca *#06#. Si aparece un número EID, tu teléfono admite eSIM.',
+  unl:'Tu teléfono también debe estar liberado (no bloqueado por un operador).',h2:'¿Mi teléfono es compatible con eSIM?',p2:'Escribe tu modelo para comprobarlo en segundos. La mayoría de iPhone, Samsung y Google Pixel desde 2019 son compatibles.',b2:'Cómo instalar una eSIM',u2:'/es/como-funciona'},
+ ar:{k:'قبل الشراء',t:'لست متأكدًا من الباقة المناسبة؟',s:'فحصان سريعان: كم تحتاج من البيانات، وهل هاتفك يدعم eSIM.',
+  dest:'الوجهة',chg:'تغيير',len:'مدة الرحلة',use:'كيف تستخدم هاتفك',
+  prof:[['خفيف','خرائط، رسائل'],['متوسط','+ تواصل اجتماعي، صور'],['مكثف','فيديو، مشاركة الإنترنت']],
+  rec:'الباقة المقترحة',need:function(g,r){return '≈ <bdi>'+g+' GB</bdi> مطلوبة (<bdi>'+r+' GB</bdi> يوميًا)'},
+  warn:function(n){return 'هذا أكثر من أكبر باقة لدينا لـ'+n+'. اختر الأكبر واستخدم Wi-Fi متى أمكن، أو اشترِ باقة ثانية لاحقًا.'},
+  h1:'كم GB أحتاج؟',p1:'اختر مدة رحلتك وطريقة استخدامك. نقترح لك باقة وجهتك التي تكفيك، بعدد أيام كافٍ.',b1:'عرض هذه الباقة',
+  lab:'طراز هاتفك',ph:'مثال: iPhone 16، Galaxy S24، Pixel 8',pop:'عمليات بحث شائعة:',by:'يدعم eSIM',bn:'لا يدعم eSIM',bc:'حسب الإصدار',
+  none:'غير موجود في قائمتنا. للتحقق بنفسك: ابحث عن «إضافة eSIM» في الإعدادات › SIM أو بيانات الجوال، أو اطلب ‎*#06#‎. إذا ظهر رقم EID فهاتفك يدعم eSIM.',
+  unl:'يجب أيضًا أن يكون هاتفك غير مقفل على مشغّل واحد.',h2:'هل هاتفي يدعم eSIM؟',p2:'اكتب طراز هاتفك للتحقق في ثوانٍ. معظم هواتف iPhone وSamsung وGoogle Pixel منذ 2019 تدعم eSIM.',b2:'كيفية تثبيت eSIM',u2:'/ar/how-it-works'}
+};
+function HX(){return HLP[lang]||HLP.en}
+var HRATE=[0.3,0.7,1.5],HDAYS=7,HPROF=1,HREC=null;
+function hNum(x){var s=String(x);return lang==='fr'||lang==='es'?s.replace('.',','):s}
+function hMoney(v){return lang==='ar'?sar(v*SAR)+' ر.س':lang==='fr'?v.toFixed(2).replace('.',',')+' $':'$'+v.toFixed(2)}
+function hDayW(n){return lang==='ar'&&typeof dayw==='function'?dayw(n):L3(n===1?'day':'days',n===1?'jour':'jours',n===1?'día':'días')}
+function hEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function helpHead(){var b=document.getElementById('help');if(!b||b._on)return;b._on=1;var X=HX();
+  b.querySelector('.hk').textContent=X.k;b.querySelector('.hh').textContent=X.t;b.querySelector('.hs').textContent=X.s}
+function renderHelp(){
+  helpHead();var box=document.getElementById('calc');if(!box||!PLANS||!pickedCC)return;var X=HX();
+  if(!box._on){box._on=1;
+    var h='<div class="hpan"><div class="hrow"><span class="hlab">'+X.dest+'</span><a href="#dcards" class="hchg">'+X.chg+'</a></div><div class="hdest" id="hdest"></div>'+
+      '<div class="hrow" style="margin-top:18px"><label class="hlab" for="hdays">'+X.len+'</label><b id="hdl"></b></div>'+
+      '<input id="hdays" type="range" min="1" max="30" step="1" value="'+HDAYS+'">'+
+      '<div class="hlab" style="margin-top:16px">'+X.use+'</div><div class="hprof" role="group" aria-label="'+hEsc(X.use)+'">';
+    X.prof.forEach(function(p,i){h+='<button type="button" data-i="'+i+'" aria-pressed="'+(i===HPROF)+'">'+hEsc(p[0])+'<small>'+hEsc(p[1])+'</small></button>'});
+    h+='</div><div class="hres" aria-live="polite"><div><div>'+X.rec+'</div><small id="hneed"></small></div><div class="hpill"><b id="hrm"></b><small id="hrs"></small></div></div><p class="hwarn" id="hwarn" hidden></p></div>'+
+      '<h3>'+X.h1+'</h3><p>'+X.p1+'</p><a class="btn hgo" id="hgo" href="#pbody">'+X.b1+'</a>';
+    box.innerHTML=h;
+    document.getElementById('hdays').addEventListener('input',function(e){HDAYS=+e.target.value;calcUpdate()});
+    box.querySelectorAll('.hprof button').forEach(function(b){b.onclick=function(){HPROF=+b.dataset.i;box.querySelectorAll('.hprof button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});calcUpdate()}});
+    box.querySelector('.hchg').onclick=function(e){e.preventDefault();var t=document.getElementById('dcards');if(t){var hd=document.querySelector('header'),y=t.getBoundingClientRect().top+pageYOffset-((hd?hd.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
+    document.getElementById('hgo').onclick=function(e){e.preventDefault();if(!HREC)return;var a=document.querySelector('#pbody .buy[data-plan="'+HREC.id+'"]'),c=a&&a.closest('.pcard');if(!c)return;
+      var hd=document.querySelector('header'),y=c.getBoundingClientRect().top+pageYOffset-((hd?hd.offsetHeight:0)+24);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      c.classList.remove('hl');void c.offsetWidth;c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2600)};
+  }
+  calcUpdate();
 }
+function calcUpdate(){
+  var X=HX(),list=PLANS.filter(function(p){return p.countryCode===pickedCC});if(!list.length)return;
+  var name=cname(pickedCC,list[0].country),rate=HRATE[HPROF],need=Math.round(HDAYS*rate*10)/10;
+  document.getElementById('hdest').textContent=name;
+  document.getElementById('hdl').textContent=HDAYS+' '+hDayW(HDAYS);
+  document.getElementById('hneed').innerHTML=X.need(hNum(need),hNum(rate));
+  var fit=list.filter(function(p){return p.dataGb>=need&&p.validityDays>=HDAYS}).sort(function(a,b){return a.priceUsd-b.priceUsd||a.dataGb-b.dataGb});
+  var warn=!fit.length,rec=fit[0]||list.filter(function(p){return p.validityDays>=HDAYS}).sort(function(a,b){return b.dataGb-a.dataGb||a.priceUsd-b.priceUsd})[0]||list.slice().sort(function(a,b){return b.dataGb-a.dataGb})[0];
+  HREC=rec;var u=lang==='fr'?' Go':' GB';
+  document.getElementById('hrm').innerHTML='<bdi>'+rec.dataGb+u+'</bdi> · <bdi>'+hEsc(hMoney(rec.priceUsd))+'</bdi>';
+  document.getElementById('hrs').innerHTML='<bdi>'+rec.validityDays+' '+hEsc(hDayW(rec.validityDays))+'</bdi>';
+  var w=document.getElementById('hwarn');w.hidden=!warn;w.textContent=warn?X.warn(name):'';
+}
+var CDL=null,CSEL=-1;
+function compatInit(){
+  helpHead();var box=document.getElementById('cchk');if(!box||box._on)return;box._on=1;var X=HX();
+  CDL=[];Object.keys(CDEV).forEach(function(b){CDEV[b].forEach(function(d){CDL.push({n:d[0],s:d[1],b:b,k:d[0].toLowerCase().replace(/[^a-z0-9]/g,'')})})});
+  box.innerHTML='<div class="hpan"><label class="hlab" for="cq">'+X.lab+'</label><div class="hsrch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'+
+    '<input id="cq" type="search" autocomplete="off" placeholder="'+hEsc(X.ph)+'"></div><div class="hlist" aria-live="polite"><p class="hpop" id="cpop">'+X.pop+'</p><div id="clist"></div><div id="cres"></div></div><p class="hfine">'+X.unl+'</p></div>'+
+    '<h3>'+X.h2+'</h3><p>'+X.p2+'</p><a class="btn hgo2" href="'+X.u2+'">'+X.b2+'</a>';
+  var q=document.getElementById('cq');q.addEventListener('input',function(){CSEL=-1;compatList()});compatList();
+}
+function compatList(){
+  var X=HX(),C=CTX[LK()]||CTX.en,q=document.getElementById('cq').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  var hits=q?CDL.filter(function(d){return d.k.indexOf(q)>=0}).sort(function(a,b){return (b.k===q)-(a.k===q)}).slice(0,6):CDL.filter(function(d){return /^(iPhone 16|Galaxy S24|Pixel 8)$/.test(d.n)});
+  document.getElementById('cpop').hidden=!!q;
+  var B={y:['y','✓ '+X.by],n:['n','✕ '+X.bn],c:['c',X.bc]},h='';
+  hits.forEach(function(d,i){var b=B[d.s]||B.c;h+='<button type="button" class="hhit" data-i="'+i+'" aria-pressed="'+(i===CSEL)+'"><svg width="16" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="1" width="14" height="20" rx="3"/><path d="M7 17.5h4"/></svg><span>'+hEsc(d.n)+'</span><em class="hb '+b[0]+'">'+b[1]+'</em></button>'});
+  var L=document.getElementById('clist');L.innerHTML=q&&!hits.length?'<p class="hnone">'+X.none+'</p>':h;
+  L.querySelectorAll('.hhit').forEach(function(b){b.onclick=function(){CSEL=+b.dataset.i;compatList()}});
+  var r=document.getElementById('cres'),pick=CSEL>=0?hits[CSEL]:(q&&hits.length===1?hits[0]:null);r.innerHTML='';
+  if(pick){var t,m,cls=pick.s;
+    if(cls==='y'){t=C.y(pick.n);m=C.yb+(pick.b==='iPhone'?C.yi:'')}else if(cls==='n'){t=C.n(pick.n);m=C.nb[pick.b]}else{cls='c';t=C.c(pick.n);m=C.cb}
+    r.innerHTML='<div class="cres '+cls+'"><b></b><span></span></div>';r.querySelector('b').textContent=t;r.querySelector('span').textContent=m;
+    try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'phone_check',brand:pick.b,result:pick.s})}catch(e){}}
+}
+var MGT={en:{ph:'Find your destination',reg:'Regional eSIM',w:'World eSIM',ws:'117 countries, one eSIM',all:function(n){return 'All '+n+' countries'},c:'countries',none:'No destination found',cl:'Close'},
+ fr:{ph:'Trouvez votre destination',reg:'eSIM régionale',w:'eSIM Monde',ws:'117 pays, une seule eSIM',all:function(n){return 'Voir les '+n+' pays'},c:'pays',none:'Aucune destination trouvée',cl:'Fermer'},
+ es:{ph:'Busca tu destino',reg:'eSIM regional',w:'eSIM Mundo',ws:'117 países, una sola eSIM',all:function(n){return 'Ver los '+n+' países'},c:'países',none:'No se encontró ningún destino',cl:'Cerrar'},
+ ar:{ph:'ابحث عن وجهتك',reg:'eSIM إقليمية',w:'eSIM العالم',ws:'117 دولة بشريحة eSIM واحدة',all:function(n){return 'كل الدول ('+n+')'},c:'دولة',none:'لم يتم العثور على وجهة',cl:'إغلاق'}};
+var MGPOP={Europe:['FR','ES','IT','DE','GB'],'Asie':['JP','TH','KR','CN','ID'],'Amériques':['US','CA','MX','BR','AR'],'Moyen-Orient':['AE','TR','SA','QA','JO'],Afrique:['MA','EG','ZA','KE','TZ'],'Océanie':['AU','NZ','FJ','PF','NC']};
+var MGREG={Europe:['EU'],'Amériques':['NAMER','SAMER']};
+var GLOBE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+function mgX(){return MGT[lang]||MGT.en}
+function mgFlag(cc){return cc.length===2?'<img class="mgf" src="/img/flags/'+cc.toLowerCase()+'.png" alt="" width="20" height="20" loading="lazy">':'<span class="mgg">'+GLOBE+'</span>'}
+function mgItem(cc,name,sub,cls){return '<li><button type="button" class="mgi'+(cls?' '+cls:'')+'" data-cc="'+cc+'">'+mgFlag(cc)+'<span>'+hEsc(name)+(sub?'<small>'+hEsc(sub)+'</small>':'')+'</span></button></li>'}
+function megaBuild(){
+  var box=document.getElementById('mgcols');if(!box)return;var X=mgX();
+  if(!PLANS||!PLANS.length){box.innerHTML='<p class="mgmsg"><span class="spin"></span></p>';return}
+  var first={},regCodes={};PLANS.forEach(function(p){if(!first[p.countryCode]){first[p.countryCode]=p;(regCodes[p.region]=regCodes[p.region]||[]).push(p.countryCode)}});
+  var w=first.WORLD;document.getElementById('mgw').innerHTML=w?mgItem('WORLD',X.w,(w.countries?w.countries.length:117)+' '+X.c,'mgworld'):'';
+  var h='';REGS.forEach(function(r){if(r==='Multi-pays'||!regCodes[r])return;
+    h+='<div class="mgcol"><h4>'+hEsc(RL[r][I3()])+'</h4><ul>';
+    (MGREG[r]||[]).forEach(function(cc){var p=first[cc];if(p)h+=mgItem(cc,cname(cc,p.country),(p.countries?p.countries.length:'')+' '+X.c,'mgr')});
+    (MGPOP[r]||regCodes[r].slice(0,5)).forEach(function(cc){var p=first[cc];if(p)h+=mgItem(cc,cname(cc,p.country))});
+    h+='</ul><button type="button" class="mgall" data-r="'+r+'">'+hEsc(X.all(regCodes[r].length))+' →</button></div>'});
+  box.innerHTML=h;
+}
+function megaPick(cc){megaClose();if(DREG.indexOf(cc)>=0)dPick(cc);else goCountry(cc)}
+function megaRegion(r){megaClose();var cs=PLANS.filter(function(p){return p.region===r}).map(function(p){return p.countryCode}).filter(function(c,i,a){return a.indexOf(c)===i}).sort(function(a,b){return cname(a,a).localeCompare(cname(b,b),lang)});
+  ptype='local';dAll=true;pickedReg=r;showAll=false;pickedCC=cs[0];renderPlans();
+  var t=document.getElementById('rtabs');if(t){var hd=document.querySelector('header'),y=t.getBoundingClientRect().top+pageYOffset-((hd?hd.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}}
+function megaSearch(){var q=document.getElementById('mgq').value,res=document.getElementById('mgres'),cols=document.getElementById('mgcols'),X=mgX();
+  if(!q.trim()){res.hidden=true;cols.hidden=false;return}
+  var m=hsMatches(q);cols.hidden=true;res.hidden=false;
+  res.innerHTML=m.length?'<ul>'+m.map(function(x){return mgItem(x.cc,x.name)}).join('')+'</ul>':'<p class="mgmsg">'+X.none+'</p>'}
+function megaOpen(){var m=document.getElementById('mega'),a=document.querySelector('#mnav a[data-i="n2"]');if(!m)return;
+  var hd=document.getElementById('hd');if(hd&&hd.classList.contains('mopen')){hd.classList.remove('mopen');var mb=document.getElementById('mnb');if(mb)mb.setAttribute('aria-expanded','false')}
+  megaBuild();var q=document.getElementById('mgq');q.value='';document.getElementById('mgres').hidden=true;document.getElementById('mgcols').hidden=false;m.hidden=false;if(a)a.setAttribute('aria-expanded','true');document.getElementById('mgq').placeholder=mgX().ph;
+  if(matchMedia('(min-width:901px)').matches)setTimeout(function(){document.getElementById('mgq').focus()},30)}
+function megaClose(){var m=document.getElementById('mega'),a=document.querySelector('#mnav a[data-i="n2"]');if(m)m.hidden=true;if(a)a.setAttribute('aria-expanded','false')}
+(function megaInit(){
+  var hd=document.getElementById('hd'),a=document.querySelector('#mnav a[data-i="n2"]');if(!hd||!a)return;
+  var m=document.createElement('div');m.id='mega';m.hidden=true;
+  m.innerHTML='<div class="mgw"><div class="mgtop"><div class="mgs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mgq" type="search" autocomplete="off" aria-label="'+hEsc(mgX().ph)+'"></div><ul id="mgw"></ul><button type="button" class="mgx" aria-label="'+hEsc(mgX().cl)+'">×</button></div><div id="mgres" hidden></div><div id="mgcols"></div></div>';
+  hd.appendChild(m);a.setAttribute('aria-controls','mega');a.setAttribute('aria-expanded','false');a.setAttribute('aria-haspopup','true');
+  a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(m.hidden)megaOpen();else megaClose()});
+  m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('mgx'))return megaClose();if(b.dataset.cc)return megaPick(b.dataset.cc);if(b.dataset.r)return megaRegion(b.dataset.r)});
+  document.getElementById('mgq').addEventListener('input',megaSearch);
+  document.getElementById('mgq').addEventListener('keydown',function(e){if(e.key==='Enter'){var f=document.querySelector('#mgres .mgi');if(f){e.preventDefault();megaPick(f.dataset.cc)}}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){megaClose();a.focus()}});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==a)megaClose()});
+})();
 function heroInit(){
   compatInit();
   var q=document.getElementById('hsq');if(!q)return;q.placeholder=hs('ph');

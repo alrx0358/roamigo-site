@@ -36,6 +36,11 @@
   function cname(cc, l) { try { return new Intl.DisplayNames([l], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
   function getLang() { var m = /^\/(fr|es|ar)(\/|$)/.exec(location.pathname); if (m) return m[1]; try { var v = localStorage.getItem('roamigo_lang'); return v === 'fr' || v === 'es' || v === 'ar' ? v : 'en'; } catch (e) { return 'en'; } }
 
+  var SOONT = { en: 'Coming soon on', fr: 'Bientôt sur', es: 'Próximamente en', ar: 'قريبًا على' };
+  var SAPPLE = "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701\"/></svg>";
+  var SGPLAY = "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z\"/></svg>";
+  var PAYT = { en: 'We accept', fr: 'Moyens de paiement acceptés', es: 'Aceptamos', ar: 'نقبل' };
+  var PAYL = [["visa","Visa"],["mastercard","Mastercard"],["amex","American Express"],["discover","Discover"],["diners","Diners Club"],["jcb","JCB"],["unionpay","UnionPay"],["apple-pay","Apple Pay"],["google-pay","Google Pay"],["paypal","PayPal"],["cashapp","Cash App Pay"]];
   var CRED = { en: 'Photo credits', fr: 'Crédits photo', es: 'Créditos de las fotos', ar: 'حقوق الصور' };
   function render(l) {
     l = (l === 'fr' || l === 'es' || l === 'ar') ? l : 'en';
@@ -45,17 +50,17 @@
     var f = document.getElementById('rf');
     if (!f) {
       f = document.createElement('footer'); f.id = 'rf';
-      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var st = document.createElement('style'); st.textContent = CSS + '#rf .bc{display:block;padding:0;border-radius:0;background:none}#rf .tag{max-width:300px;line-height:1.6}#rf .rst{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}#rf .rst li{display:flex;align-items:center;gap:8px;background:#0A1A3F;color:#fff;border-radius:10px;padding:6px 12px 6px 10px;font-weight:700;font-size:.92rem;line-height:1.15}#rf .rst small{display:block;font-weight:500;font-size:.68rem;opacity:.8}#rf .rpay{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:26px}#rf .rpay span{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}#rf .rpay ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}#rf .rpay li{width:44px;height:28px;box-sizing:border-box;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:4px 5px}#rf .rpay img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}'; document.head.appendChild(st);
       document.body.appendChild(f);
     }
     var dest = COUNTRIES.map(function (c) { return '<li><a href="/app/?country=' + c + '">' + esc(cname(c, l)) + '</a></li>'; }).join('');
     f.innerHTML = '<div class="w"><div class="g">' +
-      '<div class="bc"><a class="brand" href="/">' + LOGO + '<b>Roamigo</b></a><p class="tag">' + esc(t.tag) + '</p></div>' +
+      '<div class="bc"><a class="brand" href="/">' + LOGO + '<b>Roamigo</b></a><p class="tag">' + esc(t.tag) + '</p><ul class="rst"><li>' + SAPPLE + '<span><small>' + SOONT[l] + '</small>App Store</span></li><li>' + SGPLAY + '<span><small>' + SOONT[l] + '</small>Google Play</span></li></ul></div>' +
       '<div><h4>' + t.dest + '</h4><ul>' + dest + '<li><a class="more" href="/#plans">' + t.all + ' →</a></li></ul></div>' +
       '<div><h4>' + t.co + '</h4><ul><li><a href="/about.html">' + t.about + '</a></li><li><a href="/contact.html">' + t.contact + '</a></li><li><a href="/account.html">' + t.mine + '</a></li></ul></div>' +
       '<div><h4>' + t.sup + '</h4><ul><li><a href="/#faq">' + t.help + '</a></li><li><a href="/app/" data-rapp="1">' + t.app + '</a></li></ul></div>' +
       '<div><h4>' + t.leg + '</h4><ul><li><a href="/terms.html">' + t.terms + '</a></li><li><a href="/privacy.html">' + t.priv + '</a></li><li><a href="/refund.html">' + t.refund + '</a></li><li><a href="/shipping.html">' + t.ship + '</a></li><li><a href="/photo-credits">' + CRED[l] + '</a></li></ul></div>' +
-      '</div><div class="bot"><strong>' + LLC + '</strong><span>' + ADDR + '</span><a class="mail" href="mailto:' + MAIL + '">' + MAIL + '</a>' +
+      '</div><div class="rpay"><span>' + PAYT[l] + '</span><ul>' + PAYL.map(function (p) { return '<li><img src="/img/pay/' + p[0] + '.svg" alt="' + p[1] + '" title="' + p[1] + '" width="30" height="20" loading="lazy"></li>'; }).join('') + '</ul></div><div class="bot"><strong>' + LLC + '</strong><span>' + ADDR + '</span><a class="mail" href="mailto:' + MAIL + '">' + MAIL + '</a>' +
       '<span>© ' + new Date().getFullYear() + ' ' + LLC + '. ' + t.rights + '</span><a class="mail" id="rfck" href="#">' + esc(t.ck) + '</a></div></div>';
     var ck = document.getElementById('rfck');
     if (ck) ck.onclick = function (e) { e.preventDefault(); if (window.roamigoConsent) window.roamigoConsent.open(); };
